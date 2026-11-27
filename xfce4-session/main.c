@@ -251,11 +251,16 @@ name_lost (GDBusConnection *connection,
       gchar *cmd = xfconf_channel_get_string (channel, "/general/WaylandLogoutCommand", NULL);
       if (cmd == NULL)
         {
-          /* if labwc --session is used, just let xfce4-session terminate to exit labwc gracefully */
+          /* if neither xfwl4 nor 'labwc --session' is used, call loginctl to actually terminate
+           * the session, otherwise the user would be left in a (at best) empty compositor */
           const gchar *compositor_cmd = g_getenv ("XFCE4_SESSION_COMPOSITOR");
-          if (compositor_cmd == NULL
-              || g_strstr_len (compositor_cmd, -1, "labwc") == NULL
-              || g_strstr_len (compositor_cmd, -1, "--session") == NULL)
+          gboolean xfwl4_used = compositor_cmd != NULL
+                                && g_strstr_len (compositor_cmd, -1, "xfwl4") != NULL;
+          gboolean labwc_used = compositor_cmd != NULL
+                                && g_strstr_len (compositor_cmd, -1, "labwc") != NULL
+                                && (g_strstr_len (compositor_cmd, -1, "--session") != NULL
+                                    || g_strstr_len (compositor_cmd, -1, "-S") != NULL);
+          if (!xfwl4_used && !labwc_used)
             cmd = g_strdup ("loginctl terminate-session ''");
         }
 
