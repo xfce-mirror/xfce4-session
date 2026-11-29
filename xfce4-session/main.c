@@ -246,27 +246,22 @@ name_lost (GDBusConnection *connection,
           g_clear_error (&error);
         }
     }
-  else if (shutdown_type == XFSM_SHUTDOWN_LOGOUT && WINDOWING_IS_WAYLAND ())
+  else if (shutdown_type == XFSM_SHUTDOWN_LOGOUT)
     {
-      gchar *cmd = xfconf_channel_get_string (channel, "/general/WaylandLogoutCommand", NULL);
-      if (cmd == NULL)
+      gchar *cmd = xfconf_channel_get_string (channel, "/general/LogoutCommand", NULL);
+      if (cmd != NULL)
         {
-          /* if labwc --session is used, just let xfce4-session terminate to exit labwc gracefully */
-          const gchar *compositor_cmd = g_getenv ("XFCE4_SESSION_COMPOSITOR");
-          if (compositor_cmd == NULL
-              || g_strstr_len (compositor_cmd, -1, "labwc") == NULL
-              || g_strstr_len (compositor_cmd, -1, "--session") == NULL)
-            cmd = g_strdup ("loginctl terminate-session ''");
+          if (!g_spawn_command_line_async (cmd, &error))
+            {
+              g_warning ("Failed to run logout command: %s", error->message);
+              g_error_free (error);
+            }
+          g_free (cmd);
         }
-
-      if (cmd != NULL && !g_spawn_command_line_async (cmd, &error))
-        g_warning ("Failed to run logout command: %s", error->message);
-      g_free (cmd);
     }
 
   g_object_unref (shutdown_helper);
   g_object_unref (*manager);
-  g_clear_error (&error);
 
   shutdown_helper = NULL;
   *manager = NULL;
