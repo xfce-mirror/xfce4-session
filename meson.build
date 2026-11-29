@@ -104,11 +104,6 @@ endforeach
 if enable_wayland
   feature_cflags += '-DENABLE_WAYLAND=1'
 
-  wayland_session_prefix = get_option('wayland-session-prefix')
-  if wayland_session_prefix == ''
-    wayland_session_prefix = '/usr'
-  endif
-
   gtk_layer_shell = dependency('gtk-layer-shell-0', version: dependency_versions['gtk-layer-shell'], required: get_option('gtk-layer-shell'))
   if gtk_layer_shell.found()
     feature_cflags += '-DHAVE_GTK_LAYER_SHELL=1'
@@ -331,19 +326,7 @@ if enable_x11
   )
 endif
 
-if enable_wayland
-  i18n.merge_file(
-    input: 'xfce-wayland.desktop.in',
-    output: 'xfce-wayland.desktop',
-    po_dir: 'po',
-    type: 'desktop',
-    install: true,
-    install_dir: wayland_session_prefix / get_option('datadir') / 'wayland-sessions',
-  )
-endif
-
 subdir('icons')
-subdir('labwc')
 subdir('libxfsm')
 subdir('po')
 subdir('scripts')
