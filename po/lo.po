@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce4-session\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-09 00:55+0200\n"
+"POT-Creation-Date: 2026-11-30 12:57+0100\n"
 "PO-Revision-Date: 2013-07-02 20:44+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Lao (http://app.transifex.com/xfce/xfce4-session/language/lo/)\n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "Xfce Session"
 msgstr "ວາລະ Xfce"
 
-#: xfce.desktop.in:5 xfce-wayland.desktop.in:5
+#: xfce.desktop.in:5
 msgid "Use this session to run Xfce as your desktop environment"
 msgstr "ໃຊ້ວາລະນີ້ເພື່ອແລ່ນ Xfce ເປັນສະພາບແວດລ້ອມເດັສທັອບຂອງທ່ານ"
 
@@ -29,74 +29,67 @@ msgstr "ໃຊ້ວາລະນີ້ເພື່ອແລ່ນ Xfce ເປັ
 msgid "xfce;session;desktop;environment;window manager;gui;"
 msgstr "xfce;ວາລະ;ເດັສທັອບ;ສະພາບແວດລ້ອມ;ຕົວຈັດການປ່ອງຢ້ຽມ;gui;"
 
-#: xfce-wayland.desktop.in:4
-msgid "Xfce Session (Wayland)"
-msgstr "ວາລະ Xfce (Wayland)"
-
-#: xfce-wayland.desktop.in:10
-msgid "xfce;wayland;desktop;environment;session;"
-msgstr "xfce;wayland;ເດັສທັອບ;ສະພາບແວດລ້ອມ;ວາລະ;"
-
-#: libxfce4session-client/xfce-session-client-dbus.c:530
+#: libxfce4session-client/xfce-session-client-dbus.c:746
 msgid "(unknown)"
 msgstr "(ບໍ່ຮູ້ຈັກ)"
 
-#: libxfce4session-client/xfce-session-client-dbus.c:533
+#: libxfce4session-client/xfce-session-client-dbus.c:749
 #, c-format
 msgid "Application '%s' cancelled logout"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:260
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:230
 msgid ""
-"Your compositor does not support the xdg-session-management-v1 protocol"
+"Your compositor does not support the xdg-session-management-v1 protocol; "
+"attempting to fall back to the DBus interface"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:307
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:285
 msgid "Compositor failed to respond to registration attempt in time"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:328
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:308
 msgid "Another application took over the session during registration"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:338
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:318
 msgid "Compositor did not respond with a client ID"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:748
+#: libxfce4session-client/xfce-session-client-xsmp.c:773
 #, c-format
 msgid "Failed to connect to the session manager: %s"
 msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບຕົວຈັດການວາລະໄດ້: %s"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:757
+#: libxfce4session-client/xfce-session-client-xsmp.c:781
 msgid "Session manager did not return a valid client id"
 msgstr "ຕົວຈັດການວາລະບໍ່ໄດ້ສົ່ງຄືນໄອດີໄຄລເອັນທີ່ຖືກຕ້ອງ"
 
-#: libxfce4session-client/xfce-session-client.c:1031
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "Session management client ID"
 msgstr "ໄອດີໄຄລເອັນການຈັດການວາລະ"
 
-#: libxfce4session-client/xfce-session-client.c:1031
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "ID"
 msgstr "ໄອດີ"
 
-#: libxfce4session-client/xfce-session-client.c:1032
+#: libxfce4session-client/xfce-session-client.c:1067
 msgid "Disable session management"
 msgstr "ປິດການຈັດການວາລະ"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Session management options"
 msgstr "ຕົວເລືອກການຈັດການວາລະ"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Show session management options"
 msgstr "ສະແດງຕົວເລືອກການຈັດການວາລະ"
 
-#: libxfsm/xfsm-util.c:371
+#: libxfsm/xfsm-util.c:377
 msgid "Session"
 msgstr "ວາລະ"
 
-#: libxfsm/xfsm-util.c:382
+#: libxfsm/xfsm-util.c:388
 msgid "Last accessed"
 msgstr "ເຂົ້າໃຊ້ຫຼ້າສຸດ"
 
@@ -112,23 +105,23 @@ msgstr "ໄອດີຊັອກເກັດ"
 msgid "Version information"
 msgstr "ຂໍ້ມູນເວີຊັນ"
 
-#: settings/main.c:115 xfce4-session/main.c:369
+#: settings/main.c:115 xfce4-session/main.c:373
 #, c-format
 msgid "Type '%s --help' for usage."
 msgstr "ພິມ '%s --help' ສຳລັບວິທີໃຊ້."
 
-#: settings/main.c:129 xfce4-session/main.c:379
+#: settings/main.c:129 xfce4-session/main.c:383
 #: xfce4-session-logout/main.c:121
 msgid "The Xfce development team. All rights reserved."
 msgstr "ທີມງານພັດທະນາ Xfce. ສະຫງວນລິຂະສິດທັງໝົດ."
 
-#: settings/main.c:130 xfce4-session/main.c:380
+#: settings/main.c:130 xfce4-session/main.c:384
 #: xfce4-session-logout/main.c:124
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "ກະລຸນາລາຍງານຂໍ້ຜິດພາດໄປທີ່ <%s>."
 
-#: settings/main.c:138 xfce4-session/main.c:388
+#: settings/main.c:138
 msgid "Unable to contact settings server"
 msgstr "ບໍ່ສາມາດຕິດຕໍ່ເຊີເວີການຕັ້ງຄ່າໄດ້"
 
@@ -169,7 +162,7 @@ msgid "Unable to save the session"
 msgstr "ບໍ່ສາມາດບັນທຶກວາລະໄດ້"
 
 #: settings/session-editor.c:135 settings/session-editor.c:318
-#: xfce4-session/xfsm-manager.c:1368 settings/xfce4-session-settings.ui:95
+#: xfce4-session/xfsm-manager.c:1360 settings/xfce4-session-settings.ui:95
 msgid "_Close"
 msgstr "_ປິດ"
 
@@ -188,7 +181,7 @@ msgid "Are you sure you want to empty the session cache?"
 msgstr "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລ້າງແຄຊ໌ຂອງວາລະ?"
 
 #: settings/session-editor.c:198 settings/session-editor.c:290
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:743
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:731
 #: xfce4-session/xfsm-logout-dialog.c:218
 msgid "_Cancel"
 msgstr "_ຍົກເລີກ"
@@ -249,7 +242,7 @@ msgstr "ໂຄງການ"
 msgid "Restart Style"
 msgstr "ຮູບແບບການເລີ່ມໃໝ່"
 
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:744
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:732
 msgid "_OK"
 msgstr "_ຕົກລົງ"
 
@@ -459,7 +452,7 @@ msgstr "ດຳເນີນການຕໍ່ຕໍ່ໄປ"
 msgid "Try again"
 msgstr "ລອງໃໝ່"
 
-#: xfce4-session/xfsm-manager.c:605
+#: xfce4-session/xfsm-manager.c:593
 #, c-format
 msgid ""
 "Unable to determine failsafe session name.  Possible causes: xfconfd isn't "
@@ -468,77 +461,77 @@ msgid ""
 "incorrectly."
 msgstr "ບໍ່ສາມາດກຳນົດຊື່ວາລະ failsafe ໄດ້. ສາເຫດທີ່ເປັນໄປໄດ້: xfconfd ບໍ່ໄດ້ເຮັດວຽກ (ບັນຫາການຕັ້ງຄ່າ D-Bus); ຕົວປ່ຽນສະພາບແວດລ້ອມ $XDG_CONFIG_DIRS ຖືກຕັ້ງຄ່າບໍ່ຖືກຕ້ອງ (ຕ້ອງລວມມີ \"%s\"), ຫຼື xfce4-session ຖືກຕິດຕັ້ງບໍ່ຖືກຕ້ອງ."
 
-#: xfce4-session/xfsm-manager.c:630
+#: xfce4-session/xfsm-manager.c:618
 #, c-format
 msgid ""
 "The specified failsafe session (\"%s\") is not marked as a failsafe session."
 msgstr "ວາລະ failsafe ທີ່ລະບຸ (\"%s\") ບໍ່ໄດ້ຖືກໝາຍວ່າເປັນວາລະ failsafe."
 
-#: xfce4-session/xfsm-manager.c:672
+#: xfce4-session/xfsm-manager.c:660
 msgid "The list of applications in the failsafe session is empty."
 msgstr "ລາຍຊື່ແອັບພລິເຄຊັນໃນວາລະ failsafe ວ່າງເປົ່າ."
 
-#: xfce4-session/xfsm-manager.c:756
+#: xfce4-session/xfsm-manager.c:744
 msgid "Name for the new session"
 msgstr "ຊື່ສຳລັບວາລະໃໝ່"
 
 #. FIXME: migrate this into the splash screen somehow so the
 #. * window doesn't look ugly (right now no WM is running, so it
 #. * won't have window decorations).
-#: xfce4-session/xfsm-manager.c:833
+#: xfce4-session/xfsm-manager.c:820
 msgid "Session Manager Error"
 msgstr "ຂໍ້ຜິດພາດຂອງຕົວຈັດການວາລະ"
 
-#: xfce4-session/xfsm-manager.c:834
+#: xfce4-session/xfsm-manager.c:821
 msgid "Unable to load a failsafe session"
 msgstr "ບໍ່ສາມາດໂຫລດວາລະ failsafe ໄດ້"
 
-#: xfce4-session/xfsm-manager.c:836
+#: xfce4-session/xfsm-manager.c:823
 msgid "_Quit"
 msgstr "_ອອກ"
 
-#: xfce4-session/xfsm-manager.c:1358
+#: xfce4-session/xfsm-manager.c:1350
 msgid "Shutdown Failed"
 msgstr "ປິດເຄື່ອງບໍ່ສຳເລັດ"
 
-#: xfce4-session/xfsm-manager.c:1361
+#: xfce4-session/xfsm-manager.c:1353
 msgid "Failed to suspend session"
 msgstr "ພັກວາລະບໍ່ສຳເລັດ"
 
-#: xfce4-session/xfsm-manager.c:1363
+#: xfce4-session/xfsm-manager.c:1355
 msgid "Failed to hibernate session"
 msgstr "ຈຳສິນວາລະບໍ່ສຳເລັດ"
 
-#: xfce4-session/xfsm-manager.c:1365
+#: xfce4-session/xfsm-manager.c:1357
 msgid "Failed to hybrid sleep session"
 msgstr "ໃຫ້ວາລະຫຼັບແບບໄຮບຣິດບໍ່ສຳເລັດ"
 
-#: xfce4-session/xfsm-manager.c:1366
+#: xfce4-session/xfsm-manager.c:1358
 msgid "Failed to switch user"
 msgstr "ສະຫຼັບຜູ້ໃຊ້ບໍ່ສຳເລັດ"
 
-#: xfce4-session/xfsm-manager.c:1734
+#: xfce4-session/xfsm-manager.c:1700
 msgid "Can only terminate clients when in the idle state"
 msgstr "ສາມາດຢຸດການເຮັດວຽກຂອງໄຄເອັນໄດ້ເມື່ອຢູ່ໃນສະຖານະຫວ່າງເທົ່ານັ້ນ"
 
-#: xfce4-session/xfsm-manager.c:2522
+#: xfce4-session/xfsm-manager.c:2450
 msgid "Session manager must be in idle state when requesting a checkpoint"
 msgstr "ຕົວຈັດການວາລະຕ້ອງຢູ່ໃນສະຖານະຫວ່າງເມື່ອມີການຮ້ອງຂໍ checkpoint"
 
-#: xfce4-session/xfsm-manager.c:2595 xfce4-session/xfsm-manager.c:2615
+#: xfce4-session/xfsm-manager.c:2523 xfce4-session/xfsm-manager.c:2543
 msgid "Session manager must be in idle state when requesting a shutdown"
 msgstr "ຕົວຈັດການວາລະຕ້ອງຢູ່ໃນສະຖານະຫວ່າງເມື່ອມີການຮ້ອງຂໍປິດເຄື່ອງ"
 
-#: xfce4-session/xfsm-manager.c:2652
+#: xfce4-session/xfsm-manager.c:2580
 msgid "Session manager must be in idle state when requesting a restart"
 msgstr "ຕົວຈັດການວາລະຕ້ອງຢູ່ໃນສະຖານະຫວ່າງເມື່ອມີການຮ້ອງຂໍເລີ່ມລະບົບໃໝ່"
 
-#: xfce4-session/xfsm-manager.c:2688 xfce4-session/xfsm-manager.c:2727
-#: xfce4-session/xfsm-manager.c:2765
+#: xfce4-session/xfsm-manager.c:2616 xfce4-session/xfsm-manager.c:2655
+#: xfce4-session/xfsm-manager.c:2693
 msgid "Session manager must be in idle state when requesting a sleep"
 msgstr "ຕົວຈັດການວາລະຕ້ອງຢູ່ໃນສະຖານະຫວ່າງເມື່ອມີການຮ້ອງຂໍໃຫ້ເຄື່ອງຫຼັບ"
 
-#: xfce4-session/xfsm-manager.c:2892
+#: xfce4-session/xfsm-manager.c:2820
 msgid "Session manager must be in idle state when requesting a user switch"
 msgstr "ຕົວຈັດການວາລະຕ້ອງຢູ່ໃນສະຖານະຫວ່າງເມື່ອມີການຮ້ອງຂໍສະຫຼັບຜູ້ໃຊ້"
 
@@ -591,7 +584,7 @@ msgstr "ເກີດຂໍ້ຜິດພາດຂຶ້ນ"
 msgid "Shutdown is blocked by the kiosk settings"
 msgstr "ການປິດເຄື່ອງຖືກບລັອກໂດຍການຕັ້ງຄ່າ kiosk"
 
-#: xfce4-session/xfsm-shutdown.c:219
+#: xfce4-session/xfsm-shutdown.c:458
 #, c-format
 msgid "Unknown shutdown method %d"
 msgstr "ບໍ່ຮູ້ຈັກວິທີການປິດເຄື່ອງ %d"
