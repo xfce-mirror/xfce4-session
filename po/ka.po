@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce4-session\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-09 00:55+0200\n"
+"POT-Creation-Date: 2026-11-30 12:57+0100\n"
 "PO-Revision-Date: 2013-07-02 20:44+0000\n"
 "Last-Translator: ზურაბი დავითაშვილი <zurabi@tuta.io>, 2020\n"
 "Language-Team: Georgian (http://app.transifex.com/xfce/xfce4-session/language/ka/)\n"
@@ -23,7 +23,7 @@ msgstr ""
 msgid "Xfce Session"
 msgstr "Xfce სესია"
 
-#: xfce.desktop.in:5 xfce-wayland.desktop.in:5
+#: xfce.desktop.in:5
 msgid "Use this session to run Xfce as your desktop environment"
 msgstr "ამ სესიის გამოყენება Xfce-ის თქვენს სამუშაო მაგიდის გარემოდ გასაშვებად"
 
@@ -31,74 +31,67 @@ msgstr "ამ სესიის გამოყენება Xfce-ის თ
 msgid "xfce;session;desktop;environment;window manager;gui;"
 msgstr "xfce;session;desktop;environment;window manager;gui;ინტერფეისი;სესია;გარემო;"
 
-#: xfce-wayland.desktop.in:4
-msgid "Xfce Session (Wayland)"
-msgstr "Xfce-ის სესია (Wayland)"
-
-#: xfce-wayland.desktop.in:10
-msgid "xfce;wayland;desktop;environment;session;"
-msgstr "xfce;wayland;desktop;environment;session;გარემო;სესია;"
-
-#: libxfce4session-client/xfce-session-client-dbus.c:530
+#: libxfce4session-client/xfce-session-client-dbus.c:746
 msgid "(unknown)"
 msgstr "(უცნობი)"
 
-#: libxfce4session-client/xfce-session-client-dbus.c:533
+#: libxfce4session-client/xfce-session-client-dbus.c:749
 #, c-format
 msgid "Application '%s' cancelled logout"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:260
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:230
 msgid ""
-"Your compositor does not support the xdg-session-management-v1 protocol"
+"Your compositor does not support the xdg-session-management-v1 protocol; "
+"attempting to fall back to the DBus interface"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:307
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:285
 msgid "Compositor failed to respond to registration attempt in time"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:328
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:308
 msgid "Another application took over the session during registration"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:338
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:318
 msgid "Compositor did not respond with a client ID"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:748
+#: libxfce4session-client/xfce-session-client-xsmp.c:773
 #, c-format
 msgid "Failed to connect to the session manager: %s"
 msgstr "შეცდომა სესიების მმართველთან დაკავშირებისას: %s"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:757
+#: libxfce4session-client/xfce-session-client-xsmp.c:781
 msgid "Session manager did not return a valid client id"
 msgstr "სესიების მმართველმა სწორი კლიენტის id არ დააბრუნა"
 
-#: libxfce4session-client/xfce-session-client.c:1031
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "Session management client ID"
 msgstr "სესიის მართვის კლიენტის ID"
 
-#: libxfce4session-client/xfce-session-client.c:1031
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "ID"
 msgstr "ID"
 
-#: libxfce4session-client/xfce-session-client.c:1032
+#: libxfce4session-client/xfce-session-client.c:1067
 msgid "Disable session management"
 msgstr "სესიების მართვის გამორთვა"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Session management options"
 msgstr "სესიის მმართველის პარამეტრები"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Show session management options"
 msgstr "სესიის მმართველის პარამეტრები ჩვენება"
 
-#: libxfsm/xfsm-util.c:371
+#: libxfsm/xfsm-util.c:377
 msgid "Session"
 msgstr "სესია"
 
-#: libxfsm/xfsm-util.c:382
+#: libxfsm/xfsm-util.c:388
 msgid "Last accessed"
 msgstr "ბოლო წვდომა"
 
@@ -114,23 +107,23 @@ msgstr "სოკეტის აიდი"
 msgid "Version information"
 msgstr "ვერსიის შესახებ ინფორმაცია"
 
-#: settings/main.c:115 xfce4-session/main.c:369
+#: settings/main.c:115 xfce4-session/main.c:373
 #, c-format
 msgid "Type '%s --help' for usage."
 msgstr "აკრიფეთ '%s --help' გამოყენებისთვის."
 
-#: settings/main.c:129 xfce4-session/main.c:379
+#: settings/main.c:129 xfce4-session/main.c:383
 #: xfce4-session-logout/main.c:121
 msgid "The Xfce development team. All rights reserved."
 msgstr "Xfce-ის განვითარების ჯგუფი. ყველა უფლება დაცულია."
 
-#: settings/main.c:130 xfce4-session/main.c:380
+#: settings/main.c:130 xfce4-session/main.c:384
 #: xfce4-session-logout/main.c:124
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "გთხოვთ, შეცდომების შესახებ გვაცნობეთ აქ <%s>."
 
-#: settings/main.c:138 xfce4-session/main.c:388
+#: settings/main.c:138
 msgid "Unable to contact settings server"
 msgstr "პარამეტრების სერვერთან დაკავშირება შეუძლებელია"
 
@@ -171,7 +164,7 @@ msgid "Unable to save the session"
 msgstr "სესიის შენახვა შეუძლებელია"
 
 #: settings/session-editor.c:135 settings/session-editor.c:318
-#: xfce4-session/xfsm-manager.c:1368 settings/xfce4-session-settings.ui:95
+#: xfce4-session/xfsm-manager.c:1360 settings/xfce4-session-settings.ui:95
 msgid "_Close"
 msgstr "დახურვა"
 
@@ -190,7 +183,7 @@ msgid "Are you sure you want to empty the session cache?"
 msgstr "დარწმუნებული ხართ, რომ გსურთ სესიის ქეშის გასუფთავება?"
 
 #: settings/session-editor.c:198 settings/session-editor.c:290
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:743
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:731
 #: xfce4-session/xfsm-logout-dialog.c:218
 msgid "_Cancel"
 msgstr "გაუქმება"
@@ -251,7 +244,7 @@ msgstr "პროგრამა"
 msgid "Restart Style"
 msgstr "თავიდან გაშვების სტილი"
 
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:744
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:732
 msgid "_OK"
 msgstr "კარგი"
 
@@ -461,7 +454,7 @@ msgstr "მაინც გაგრძელება"
 msgid "Try again"
 msgstr "კიდევ სცადეთ"
 
-#: xfce4-session/xfsm-manager.c:605
+#: xfce4-session/xfsm-manager.c:593
 #, c-format
 msgid ""
 "Unable to determine failsafe session name.  Possible causes: xfconfd isn't "
@@ -470,77 +463,77 @@ msgid ""
 "incorrectly."
 msgstr "უსაფრთხო სესიის სახელის დადგენა შეუძლებელია.  შესაძლო მიზეზები: xfconfd გაშვებული არაა (D-Bus-ის მორგების პრობლემა), გარემოს ცვლადი $XDG_CONFIG_DIRS არასწორადაა დაყენებული (უნდა შეიცავდეს სტრიქონს \"%s\"), an xfce4-session არასწორადაა დაყენებული."
 
-#: xfce4-session/xfsm-manager.c:630
+#: xfce4-session/xfsm-manager.c:618
 #, c-format
 msgid ""
 "The specified failsafe session (\"%s\") is not marked as a failsafe session."
 msgstr "მითითებული უსაფრთხო სესია (\"%s\") უსაფრთხოდ არაა მონიშნული."
 
-#: xfce4-session/xfsm-manager.c:672
+#: xfce4-session/xfsm-manager.c:660
 msgid "The list of applications in the failsafe session is empty."
 msgstr "ეს უსაფრთხო სესიის აპლიკაციების სია ცარიელია."
 
-#: xfce4-session/xfsm-manager.c:756
+#: xfce4-session/xfsm-manager.c:744
 msgid "Name for the new session"
 msgstr "ახალი სესიის სახელი"
 
 #. FIXME: migrate this into the splash screen somehow so the
 #. * window doesn't look ugly (right now no WM is running, so it
 #. * won't have window decorations).
-#: xfce4-session/xfsm-manager.c:833
+#: xfce4-session/xfsm-manager.c:820
 msgid "Session Manager Error"
 msgstr "სესიების მმართველის შეცდომა"
 
-#: xfce4-session/xfsm-manager.c:834
+#: xfce4-session/xfsm-manager.c:821
 msgid "Unable to load a failsafe session"
 msgstr "უსაფრთხო სესიის ჩატვირთვა ჩავარდა"
 
-#: xfce4-session/xfsm-manager.c:836
+#: xfce4-session/xfsm-manager.c:823
 msgid "_Quit"
 msgstr "დატოვება"
 
-#: xfce4-session/xfsm-manager.c:1358
+#: xfce4-session/xfsm-manager.c:1350
 msgid "Shutdown Failed"
 msgstr "გამორთვის შეცდომა"
 
-#: xfce4-session/xfsm-manager.c:1361
+#: xfce4-session/xfsm-manager.c:1353
 msgid "Failed to suspend session"
 msgstr "სესიის დაძინება ჩავარდა"
 
-#: xfce4-session/xfsm-manager.c:1363
+#: xfce4-session/xfsm-manager.c:1355
 msgid "Failed to hibernate session"
 msgstr "სესიის პროგრამულად დაძინება ჩავარდა"
 
-#: xfce4-session/xfsm-manager.c:1365
+#: xfce4-session/xfsm-manager.c:1357
 msgid "Failed to hybrid sleep session"
 msgstr "სესიის ჰიბრიდულად დაძინება ჩავარდა"
 
-#: xfce4-session/xfsm-manager.c:1366
+#: xfce4-session/xfsm-manager.c:1358
 msgid "Failed to switch user"
 msgstr "მომხმარებლის გადართვა ჩავარდა"
 
-#: xfce4-session/xfsm-manager.c:1734
+#: xfce4-session/xfsm-manager.c:1700
 msgid "Can only terminate clients when in the idle state"
 msgstr "კლიენტების შეწყვეტა, მხოლოდ, უქმე მდგომარეობაშია შესაძლებელი"
 
-#: xfce4-session/xfsm-manager.c:2522
+#: xfce4-session/xfsm-manager.c:2450
 msgid "Session manager must be in idle state when requesting a checkpoint"
 msgstr "სესიების მმართველი საკონტროლო წერტილის მოთხოვნისას უქმე მდგომარეობაში უნდა იყოს"
 
-#: xfce4-session/xfsm-manager.c:2595 xfce4-session/xfsm-manager.c:2615
+#: xfce4-session/xfsm-manager.c:2523 xfce4-session/xfsm-manager.c:2543
 msgid "Session manager must be in idle state when requesting a shutdown"
 msgstr "სესიების მმართველი გამორთვის მოთხოვნისას უქმე მდგომარეობაში უნდა იყოს"
 
-#: xfce4-session/xfsm-manager.c:2652
+#: xfce4-session/xfsm-manager.c:2580
 msgid "Session manager must be in idle state when requesting a restart"
 msgstr "სესიების მმართველი გადატვირთვის მოთხოვნისას უქმე მდგომარეობაში უნდა იყოს"
 
-#: xfce4-session/xfsm-manager.c:2688 xfce4-session/xfsm-manager.c:2727
-#: xfce4-session/xfsm-manager.c:2765
+#: xfce4-session/xfsm-manager.c:2616 xfce4-session/xfsm-manager.c:2655
+#: xfce4-session/xfsm-manager.c:2693
 msgid "Session manager must be in idle state when requesting a sleep"
 msgstr "სესიების მმართველი ძილის მოთხოვნისას უქმე მდგომარეობაში უნდა იყოს"
 
-#: xfce4-session/xfsm-manager.c:2892
+#: xfce4-session/xfsm-manager.c:2820
 msgid "Session manager must be in idle state when requesting a user switch"
 msgstr "სესიების მმართველი მომხმარებლის გადართვის მოთხოვნისას უქმე მდგომარეობაში უნდა იყოს"
 
@@ -593,7 +586,7 @@ msgstr "შეცდომა"
 msgid "Shutdown is blocked by the kiosk settings"
 msgstr "გამორთვა დაბლოკილია კიოსკის პარამეტრებიდან"
 
-#: xfce4-session/xfsm-shutdown.c:219
+#: xfce4-session/xfsm-shutdown.c:458
 #, c-format
 msgid "Unknown shutdown method %d"
 msgstr "უცნობი გამორთვის მეთოდი %d"
