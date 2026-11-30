@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce4-session\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-17 12:57+0200\n"
+"POT-Creation-Date: 2026-11-30 12:57+0100\n"
 "PO-Revision-Date: 2013-07-02 20:44+0000\n"
 "Last-Translator: Warut Bunprasert <warut.b@disroot.org>, 2025-2026\n"
 "Language-Team: Thai (http://app.transifex.com/xfce/xfce4-session/language/th/)\n"
@@ -25,7 +25,7 @@ msgstr ""
 msgid "Xfce Session"
 msgstr "วาระ Xfce"
 
-#: xfce.desktop.in:5 xfce-wayland.desktop.in:5
+#: xfce.desktop.in:5
 msgid "Use this session to run Xfce as your desktop environment"
 msgstr "ใช้วาระนี้เพื่อเรียกใช้ Xfce เป็นเดสก์ท็อปของคุณ"
 
@@ -33,75 +33,67 @@ msgstr "ใช้วาระนี้เพื่อเรียกใช้ Xf
 msgid "xfce;session;desktop;environment;window manager;gui;"
 msgstr "xfce;วาระ;เดสก์ท็อป;สภาพแวดล้อม;โปรแกรมจัดการหน้าต่าง;gui;"
 
-#: xfce-wayland.desktop.in:4
-msgid "Xfce Session (Wayland)"
-msgstr "วาระ Xfce (Wayland)"
-
-#: xfce-wayland.desktop.in:10
-msgid "xfce;wayland;desktop;environment;session;"
-msgstr "xfce;wayland;เดสก์ท็อป;สภาพแวดล้อม;วาระ;"
-
-#: libxfce4session-client/xfce-session-client-dbus.c:551
+#: libxfce4session-client/xfce-session-client-dbus.c:746
 msgid "(unknown)"
 msgstr "(ไม่ทราบ)"
 
-#: libxfce4session-client/xfce-session-client-dbus.c:554
+#: libxfce4session-client/xfce-session-client-dbus.c:749
 #, c-format
 msgid "Application '%s' cancelled logout"
 msgstr "แอปพลิเคชัน '%s' ยกเลิกการออกจากระบบแล้ว"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:260
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:230
 msgid ""
 "Your compositor does not support the xdg-session-management-v1 protocol; "
 "attempting to fall back to the DBus interface"
 msgstr "คอมโพสิตเตอร์ของคุณไม่สนับสนุนโปรโตคอล xdg-session-management-v1 พยายามถอยกลับไปใช้อินเทอร์เฟซ DBus"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:315
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:285
 msgid "Compositor failed to respond to registration attempt in time"
 msgstr "คอมโพสิเตอร์ไม่สามารถตอบสนองต่อความพยายามในการลงทะเบียนได้ทันเวลา"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:336
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:308
 msgid "Another application took over the session during registration"
 msgstr "แอปพลิเคชันอื่นเข้าควบคุมเซสชันระหว่างการลงทะเบียน"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:346
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:318
 msgid "Compositor did not respond with a client ID"
 msgstr "คอมโพสิเตอร์ไม่ตอบสนองด้วยไคลเอ็นต์ไอดี"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:748
+#: libxfce4session-client/xfce-session-client-xsmp.c:773
 #, c-format
 msgid "Failed to connect to the session manager: %s"
 msgstr "เชื่อมต่อไปยังโปรแกรมจัดการวาระไม่สำเร็จ: %s"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:757
+#: libxfce4session-client/xfce-session-client-xsmp.c:781
 msgid "Session manager did not return a valid client id"
 msgstr "โปรแกรมจัดการวาระไม่ได้คืนค่า ID ลูกข่ายที่ใช้การได้กลับมา"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "Session management client ID"
 msgstr "ID ของลูกข่ายการจัดการวาระ"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "ID"
 msgstr "ID"
 
-#: libxfce4session-client/xfce-session-client.c:1049
+#: libxfce4session-client/xfce-session-client.c:1067
 msgid "Disable session management"
 msgstr "ปิดการจัดการวาระ"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Session management options"
 msgstr "ตัวเลือกของการจัดการวาระ"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Show session management options"
 msgstr "แสดงตัวเลือกของการจัดการวาระ"
 
-#: libxfsm/xfsm-util.c:371
+#: libxfsm/xfsm-util.c:377
 msgid "Session"
 msgstr "วาระ"
 
-#: libxfsm/xfsm-util.c:382
+#: libxfsm/xfsm-util.c:388
 msgid "Last accessed"
 msgstr "เข้าใช้ล่าสุด"
 
@@ -117,23 +109,23 @@ msgstr "หมายเลขซ็อกเก็ต"
 msgid "Version information"
 msgstr "ข้อมูลรุ่นโปรแกรม"
 
-#: settings/main.c:115 xfce4-session/main.c:369
+#: settings/main.c:115 xfce4-session/main.c:373
 #, c-format
 msgid "Type '%s --help' for usage."
 msgstr "ลองสั่ง '%s --help' เพื่อดูวิธีใช้"
 
-#: settings/main.c:129 xfce4-session/main.c:379
+#: settings/main.c:129 xfce4-session/main.c:383
 #: xfce4-session-logout/main.c:121
 msgid "The Xfce development team. All rights reserved."
 msgstr "The Xfce development team. All rights reserved."
 
-#: settings/main.c:130 xfce4-session/main.c:380
+#: settings/main.c:130 xfce4-session/main.c:384
 #: xfce4-session-logout/main.c:124
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "หากพบปัญหา กรุณารายงานไปที่ <%s>"
 
-#: settings/main.c:138 xfce4-session/main.c:388
+#: settings/main.c:138
 msgid "Unable to contact settings server"
 msgstr "ไม่สามารถติดต่อเซิร์ฟเวอร์ค่าตั้ง"
 
@@ -174,7 +166,7 @@ msgid "Unable to save the session"
 msgstr "ไม่สามารถบันทึกวาระได้"
 
 #: settings/session-editor.c:135 settings/session-editor.c:318
-#: xfce4-session/xfsm-manager.c:1387 settings/xfce4-session-settings.ui:95
+#: xfce4-session/xfsm-manager.c:1360 settings/xfce4-session-settings.ui:95
 msgid "_Close"
 msgstr "ปิ_ด"
 
@@ -193,7 +185,7 @@ msgid "Are you sure you want to empty the session cache?"
 msgstr "คุณแน่ใจหรือไม่ว่าต้องการล้างแคชวาระ?"
 
 #: settings/session-editor.c:198 settings/session-editor.c:290
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:748
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:731
 #: xfce4-session/xfsm-logout-dialog.c:218
 msgid "_Cancel"
 msgstr "_ยกเลิก"
@@ -254,7 +246,7 @@ msgstr "โปรแกรม"
 msgid "Restart Style"
 msgstr "รูปแบบการเปิดซ้ำ"
 
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:749
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:732
 msgid "_OK"
 msgstr "_ตกลง"
 
@@ -464,7 +456,7 @@ msgstr "ยืนยันทำต่อไป"
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
-#: xfce4-session/xfsm-manager.c:610
+#: xfce4-session/xfsm-manager.c:593
 #, c-format
 msgid ""
 "Unable to determine failsafe session name.  Possible causes: xfconfd isn't "
@@ -473,77 +465,77 @@ msgid ""
 "incorrectly."
 msgstr "ไม่สามารถพิจารณาชื่อของวาระ failsafe ได้ สาเหตุที่เป็นไปได้คือ xfconfd อาจไม่ได้ทำงานอยู่ (ปัญหาการตั้งค่าของ D-Bus), ตัวแปรภาวะแวดล้อม $XDG_CONFIG_DIRS กำหนดค่าไว้ไม่ถูกต้อง (ต้องมี \"%s\" ด้วย), หรือติดตั้ง xfce4-session ไว้ไม่สมบูรณ์"
 
-#: xfce4-session/xfsm-manager.c:635
+#: xfce4-session/xfsm-manager.c:618
 #, c-format
 msgid ""
 "The specified failsafe session (\"%s\") is not marked as a failsafe session."
 msgstr "วาระ failsafe (\"%s\") ที่ระบุ ไม่ได้ถูกทำเครื่องหมายไว้ว่าเป็นวาระ failsafe"
 
-#: xfce4-session/xfsm-manager.c:677
+#: xfce4-session/xfsm-manager.c:660
 msgid "The list of applications in the failsafe session is empty."
 msgstr "รายชื่อของโปรแกรมในวาระ failsafe ว่างเปล่าอยู่"
 
-#: xfce4-session/xfsm-manager.c:761
+#: xfce4-session/xfsm-manager.c:744
 msgid "Name for the new session"
 msgstr "ชื่อของวาระใหม่"
 
 #. FIXME: migrate this into the splash screen somehow so the
 #. * window doesn't look ugly (right now no WM is running, so it
 #. * won't have window decorations).
-#: xfce4-session/xfsm-manager.c:838
+#: xfce4-session/xfsm-manager.c:820
 msgid "Session Manager Error"
 msgstr "ข้อผิดพลาดในโปรแกรมจัดการวาระ"
 
-#: xfce4-session/xfsm-manager.c:839
+#: xfce4-session/xfsm-manager.c:821
 msgid "Unable to load a failsafe session"
 msgstr "ไม่สามารถโหลดวาระ failsafe"
 
-#: xfce4-session/xfsm-manager.c:841
+#: xfce4-session/xfsm-manager.c:823
 msgid "_Quit"
 msgstr "_ออก"
 
-#: xfce4-session/xfsm-manager.c:1377
+#: xfce4-session/xfsm-manager.c:1350
 msgid "Shutdown Failed"
 msgstr "ปิดระบบไม่สำเร็จ"
 
-#: xfce4-session/xfsm-manager.c:1380
+#: xfce4-session/xfsm-manager.c:1353
 msgid "Failed to suspend session"
 msgstr "พักวาระไม่สำเร็จ"
 
-#: xfce4-session/xfsm-manager.c:1382
+#: xfce4-session/xfsm-manager.c:1355
 msgid "Failed to hibernate session"
 msgstr "จำศีลวาระไม่สำเร็จ"
 
-#: xfce4-session/xfsm-manager.c:1384
+#: xfce4-session/xfsm-manager.c:1357
 msgid "Failed to hybrid sleep session"
 msgstr "ทำให้วาระหลับแบบไฮบริดไม่สำเร็จ"
 
-#: xfce4-session/xfsm-manager.c:1385
+#: xfce4-session/xfsm-manager.c:1358
 msgid "Failed to switch user"
 msgstr "สลับผู้ใช้ไม่สำเร็จ"
 
-#: xfce4-session/xfsm-manager.c:1753
+#: xfce4-session/xfsm-manager.c:1700
 msgid "Can only terminate clients when in the idle state"
 msgstr "สามารถจบการทำงานของไคลเอนต์ได้เมื่ออยู่ในสถานะเดินเครื่องเปล่าเท่านั้น"
 
-#: xfce4-session/xfsm-manager.c:2570
+#: xfce4-session/xfsm-manager.c:2450
 msgid "Session manager must be in idle state when requesting a checkpoint"
 msgstr "โปรแกรมจัดการวาระต้องอยู่ในสถานะเดินเครื่องเปล่าขณะร้องขอจุดตรวจสอบ"
 
-#: xfce4-session/xfsm-manager.c:2643 xfce4-session/xfsm-manager.c:2663
+#: xfce4-session/xfsm-manager.c:2523 xfce4-session/xfsm-manager.c:2543
 msgid "Session manager must be in idle state when requesting a shutdown"
 msgstr "โปรแกรมจัดการวาระต้องอยู่ในสถานะเดินเครื่องเปล่าขณะร้องขอการปิดระบบ"
 
-#: xfce4-session/xfsm-manager.c:2700
+#: xfce4-session/xfsm-manager.c:2580
 msgid "Session manager must be in idle state when requesting a restart"
 msgstr "โปรแกรมจัดการวาระต้องอยู่ในสถานะเดินเครื่องเปล่าขณะร้องขอการเริ่มเปิดเครื่องใหม่"
 
-#: xfce4-session/xfsm-manager.c:2736 xfce4-session/xfsm-manager.c:2775
-#: xfce4-session/xfsm-manager.c:2813
+#: xfce4-session/xfsm-manager.c:2616 xfce4-session/xfsm-manager.c:2655
+#: xfce4-session/xfsm-manager.c:2693
 msgid "Session manager must be in idle state when requesting a sleep"
 msgstr "โปรแกรมจัดการวาระต้องอยู่ในสถานะเดินเครื่องเปล่าขณะร้องขอการหลับ"
 
-#: xfce4-session/xfsm-manager.c:2940
+#: xfce4-session/xfsm-manager.c:2820
 msgid "Session manager must be in idle state when requesting a user switch"
 msgstr "โปรแกรมจัดการวาระต้องอยู่ในสถานะเดินเครื่องเปล่าขณะร้องขอการสลับผู้ใช้"
 
@@ -596,7 +588,7 @@ msgstr "เกิดข้อผิดพลาด"
 msgid "Shutdown is blocked by the kiosk settings"
 msgstr "การปิดระบบถูกปิดกั้นโดยค่าตั้งของตู้ขายของ"
 
-#: xfce4-session/xfsm-shutdown.c:219
+#: xfce4-session/xfsm-shutdown.c:458
 #, c-format
 msgid "Unknown shutdown method %d"
 msgstr "พบวิธีการปิดระบบ %d ซึ่งไม่รู้จัก"
