@@ -34,10 +34,6 @@ then
       echo "  --help                   Show help options"
       echo "  --with-ck-launch         Start xfce4-session inside a"
       echo "                           ConsoleKit session"
-      echo "  --wayland                Start xfce4-session inside a Wayland compositor."
-      echo "                           The remaining optional arguments are interpreted as"
-      echo "                           a command line to run a Wayland compositor replacing"
-      echo "                           the default one."
       echo
 
       exit 0
@@ -46,125 +42,18 @@ then
       # try to launch xfce4-session with ck-launch-session in xinitrc
       XFCE4_SESSION_WITH_CK="1"
       export XFCE4_SESSION_WITH_CK
-    elif test "x$OPT" = "x--wayland"
-    then
-      XFCE4_SESSION_COMPOSITOR="1"
-      export XFCE4_SESSION_COMPOSITOR
-      # freedesktop specifications mandate that the definition
-      # of XDG_SESSION_TYPE should be respected
-      XDG_SESSION_TYPE="wayland"
-      export XDG_SESSION_TYPE
-      # Make sure all toolkits use their Wayland backend
-      #
-      # For Gtk applications also the x11 backend as a safe fallback
-      if [ -z "${GDK_BACKEND}" ]; then
-        GDK_BACKEND="wayland,x11"
-        export GDK_BACKEND
-      fi
-      if [ -z "${QT_QPA_PLATFORM}" ]; then
-        QT_QPA_PLATFORM="wayland"
-        export QT_QPA_PLATFORM
-      fi
-      # In many OS the wayland backend for clutter does not work, so
-      # use the safe "gdk" backend instead
-      if [ -z "${CLUTTER_BACKEND}" ]; then
-        CLUTTER_BACKEND="gdk"
-        export CLUTTER_BACKEND
-      fi
-      # This is default for current firefox/thunderbird
-      MOZ_ENABLE_WAYLAND="1"
-      export MOZ_ENABLE_WAYLAND
     else
       # append
       OPTS="$OPTS $OPT"
     fi
   done
 
-  if test "x$XFCE4_SESSION_COMPOSITOR" = "x"
+  if test "x${OPTS#*--}" = "x${OPTS}"
   then
-    if test "x${OPTS#*--}" = "x${OPTS}"
-    then
-      CLIENTRC=${OPTS}
-    else
-      SERVERRC=${OPTS#*-- }
-      CLIENTRC=${OPTS%--*}
-    fi
+    CLIENTRC=${OPTS}
   else
-    default_compositor="labwc"
-    if test "x$OPTS" = "x"; then
-      if ! command -v "$default_compositor" >/dev/null 2>&1; then
-        echo "$0: Please either install $default_compositor or specify another compositor as argument"
-        exit 1
-      else
-        # See if we can use the --session option of labwc (available since 0.7.2)
-        startup_option="--session"
-        "$default_compositor" --help | grep -q -- "$startup_option" || startup_option="--startup"
-      fi
-    fi
-    # Create specific labwc directory for Xfce
-    if [ ! -d "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc" ]; then
-       mkdir -p "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc"
-    fi
-    # Copy specific labwc configuration file for Xfce
-    if [ ! -f "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc/rc.xml" ]; then
-       cp -p @_datadir_@/xfce4/labwc/labwc-rc.xml "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc/rc.xml"
-    fi
-    # Copy specific labwc environment file for Xfce
-    if [ ! -f "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc/environment" ]; then
-       cp -p @_datadir_@/xfce4/labwc/labwc-environment "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc/environment"
-    fi
-    # Set labwc keymap to match system-wide keymap only in absence of
-    # a user-created 'lock' file, just in case user doesn't want any
-    # modification of the environment and rc.xml files.
-    if [ ! -e "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc/lock" ]; then
-      # Linux
-      if [ -e /etc/vconsole.conf ]; then 
-       LABWC_KEYMAP=$(awk -F '=' -v q1=\' -v q2=\" '
-         $1 == "KEYMAP" {
-           gsub ("[" q1 q2 "]", "", $2)
-           sub ("-", "(", $2) && sub ("$", ")", $2)
-           keymap = $2
-         }
-         $1 == "XKBLAYOUT" {
-           gsub ("[" q1 q2 "]", "", $2)
-           layout = $2
-         }
-         $1 == "XKBVARIANT" {
-           gsub ("[" q1 q2 "]", "", $2)
-           variant = $2
-         }
-         END {
-           if (layout != "") {
-             if (variant != "") {
-               print layout "(" variant ")"
-             } else {
-               print layout
-             }
-           } else if (keymap != "") {
-             print keymap
-           }
-         }
-       ' /etc/vconsole.conf)
-      # OpenBSD
-      elif [ -e /etc/kbdtype ]; then
-        LABWC_KEYMAP=$(tr -d ' ' </etc/kbdtype | cut -c-2)
-      fi
-      if [ -n "$LABWC_KEYMAP" ]; then
-         sed -i \
-           -e "s|XKB_DEFAULT_LAYOUT=.*|XKB_DEFAULT_LAYOUT=${LABWC_KEYMAP}|g" \
-           "${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc/environment"
-      else
-         echo "Keyboard layout detection failed"
-      fi
-    fi
-    # Xfce will use its own config directory and config file to avoid
-    # conflict with current labwc setup and avoid launching anything
-    # from ~/.config/labwc/autostart
-    XFCE4_SESSION_COMPOSITOR="${OPTS:-labwc --config-dir ${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc --config ${XDG_CONFIG_HOME:-${HOME}/.config}/xfce4/labwc/rc.xml $startup_option xfce4-session}"
-    # Start a D-Bus session if there isn't one already.
-    if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
-      XFCE4_SESSION_COMPOSITOR="dbus-run-session -- ${XFCE4_SESSION_COMPOSITOR}"
-    fi
+    SERVERRC=${OPTS#*-- }
+    CLIENTRC=${OPTS%--*}
   fi
 fi
 
@@ -227,21 +116,16 @@ if [ ! -e "${XDG_RUNTIME_DIR}" ]; then
   }
 fi
 
-if test "x$XFCE4_SESSION_COMPOSITOR" = "x"
+if test "x$DISPLAY" = "x"
 then
-  if test "x$DISPLAY" = "x"
-  then
-    echo "$0: Starting X server"
-    prog=xinit
+  echo "$0: Starting X server"
+  prog=xinit
 
-    if test ! "x$XDG_VTNR" = "x"; then
-      SERVERRC="$SERVERRC vt$XDG_VTNR"
-    fi
-  else
-    echo "$0: X server already running on display $DISPLAY"
-    prog=/bin/sh
+  if test ! "x$XDG_VTNR" = "x"; then
+    SERVERRC="$SERVERRC vt$XDG_VTNR"
   fi
 else
+  echo "$0: X server already running on display $DISPLAY"
   prog=/bin/sh
 fi
 
