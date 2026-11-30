@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce4-session\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-17 12:57+0200\n"
+"POT-Creation-Date: 2026-11-30 12:57+0100\n"
 "PO-Revision-Date: 2013-07-02 20:44+0000\n"
 "Last-Translator: Moo, 2023-2024,2026\n"
 "Language-Team: Lithuanian (http://app.transifex.com/xfce/xfce4-session/language/lt/)\n"
@@ -25,7 +25,7 @@ msgstr ""
 msgid "Xfce Session"
 msgstr "Xfce seansas"
 
-#: xfce.desktop.in:5 xfce-wayland.desktop.in:5
+#: xfce.desktop.in:5
 msgid "Use this session to run Xfce as your desktop environment"
 msgstr "Naudoti šį seansą, kad Xfce būtų naudojama kaip jūsų darbastalio aplinka"
 
@@ -33,75 +33,67 @@ msgstr "Naudoti šį seansą, kad Xfce būtų naudojama kaip jūsų darbastalio 
 msgid "xfce;session;desktop;environment;window manager;gui;"
 msgstr "xfce;seansas;seansai;sesija;sesijos;seansų;seansu;sesijų;sesiju;darbalaukis;darbastalis;darbalaukio;darbastalio;aplinka;langų tvarkytuvė;langu tvarkytuve;gui;grafinė naudotojo sąsaja;grafine naudotojo sasaja;"
 
-#: xfce-wayland.desktop.in:4
-msgid "Xfce Session (Wayland)"
-msgstr "Xfce seansas (Wayland)"
-
-#: xfce-wayland.desktop.in:10
-msgid "xfce;wayland;desktop;environment;session;"
-msgstr "xfce;wayland;darbalaukio;darbalaukis;darbastalio;darbastalis;aplinka;seansas;seansai;sesija;sesijos;"
-
-#: libxfce4session-client/xfce-session-client-dbus.c:551
+#: libxfce4session-client/xfce-session-client-dbus.c:746
 msgid "(unknown)"
 msgstr "(nežinoma)"
 
-#: libxfce4session-client/xfce-session-client-dbus.c:554
+#: libxfce4session-client/xfce-session-client-dbus.c:749
 #, c-format
 msgid "Application '%s' cancelled logout"
 msgstr "Programa „%s“ panaikino atsijungimą"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:260
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:230
 msgid ""
 "Your compositor does not support the xdg-session-management-v1 protocol; "
 "attempting to fall back to the DBus interface"
 msgstr "Jūsų komponavimas nepalaiko xdg-session-management-v1 protokolo; bandoma naudoti atsarginę DBus sąsają"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:315
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:285
 msgid "Compositor failed to respond to registration attempt in time"
 msgstr "Komponavimas neatsakė laiku į bandymą registruoti"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:336
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:308
 msgid "Another application took over the session during registration"
 msgstr "Registravimo metu seansą perėmė kita programa"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:346
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:318
 msgid "Compositor did not respond with a client ID"
 msgstr "Komponavimas neatsakė nurodydamas kliento ID"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:748
+#: libxfce4session-client/xfce-session-client-xsmp.c:773
 #, c-format
 msgid "Failed to connect to the session manager: %s"
 msgstr "Nepavyko prisijungti prie seansų tvarkytuvės: %s"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:757
+#: libxfce4session-client/xfce-session-client-xsmp.c:781
 msgid "Session manager did not return a valid client id"
 msgstr "Seansų tvarkytuvė negrąžino tinkamo kliento id"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "Session management client ID"
 msgstr "Seanso tvarkymo kliento ID"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "ID"
 msgstr "ID"
 
-#: libxfce4session-client/xfce-session-client.c:1049
+#: libxfce4session-client/xfce-session-client.c:1067
 msgid "Disable session management"
 msgstr "Išjungti seanso tvarkymą"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Session management options"
 msgstr "Seanso tvarkymo parametrai"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Show session management options"
 msgstr "Rodyti seanso tvarkymo parametrus"
 
-#: libxfsm/xfsm-util.c:371
+#: libxfsm/xfsm-util.c:377
 msgid "Session"
 msgstr "Seansas"
 
-#: libxfsm/xfsm-util.c:382
+#: libxfsm/xfsm-util.c:388
 msgid "Last accessed"
 msgstr "Paskutinį kartą naudotas"
 
@@ -117,23 +109,23 @@ msgstr "LIZDO ID"
 msgid "Version information"
 msgstr "Versijos informacija"
 
-#: settings/main.c:115 xfce4-session/main.c:369
+#: settings/main.c:115 xfce4-session/main.c:373
 #, c-format
 msgid "Type '%s --help' for usage."
 msgstr "Rašykite „%s --help“, informacijai apie naudojimą."
 
-#: settings/main.c:129 xfce4-session/main.c:379
+#: settings/main.c:129 xfce4-session/main.c:383
 #: xfce4-session-logout/main.c:121
 msgid "The Xfce development team. All rights reserved."
 msgstr "Xfce kūrėjų komanda. Visos teisės saugomos."
 
-#: settings/main.c:130 xfce4-session/main.c:380
+#: settings/main.c:130 xfce4-session/main.c:384
 #: xfce4-session-logout/main.c:124
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "Prašome apie klaidas pranešti <%s>."
 
-#: settings/main.c:138 xfce4-session/main.c:388
+#: settings/main.c:138
 msgid "Unable to contact settings server"
 msgstr "Nepavyko susisiekti su nustatymų serveriu"
 
@@ -174,7 +166,7 @@ msgid "Unable to save the session"
 msgstr "Seanso įrašyti nepavyko"
 
 #: settings/session-editor.c:135 settings/session-editor.c:318
-#: xfce4-session/xfsm-manager.c:1387 settings/xfce4-session-settings.ui:95
+#: xfce4-session/xfsm-manager.c:1360 settings/xfce4-session-settings.ui:95
 msgid "_Close"
 msgstr "_Užverti"
 
@@ -193,7 +185,7 @@ msgid "Are you sure you want to empty the session cache?"
 msgstr "Ar tikrai norite išvalyti seanso podėlį?"
 
 #: settings/session-editor.c:198 settings/session-editor.c:290
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:748
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:731
 #: xfce4-session/xfsm-logout-dialog.c:218
 msgid "_Cancel"
 msgstr "_Atsisakyti"
@@ -254,7 +246,7 @@ msgstr "Programa"
 msgid "Restart Style"
 msgstr "Paleidimo iš naujo stilius"
 
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:749
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:732
 msgid "_OK"
 msgstr "_Gerai"
 
@@ -464,7 +456,7 @@ msgstr "Vis tiek tęsti"
 msgid "Try again"
 msgstr "Bandyti dar kartą"
 
-#: xfce4-session/xfsm-manager.c:610
+#: xfce4-session/xfsm-manager.c:593
 #, c-format
 msgid ""
 "Unable to determine failsafe session name.  Possible causes: xfconfd isn't "
@@ -473,77 +465,77 @@ msgid ""
 "incorrectly."
 msgstr "Nepavyko nustatyti gedimams atsparaus seanso pavadinimo.  Galimos priežastys: xfconfd neveikia (D-Bus sąrankos klaida); aplinkos kintamasis $XDG_CONFIG_DIRS nustatytas netinkamai (turi turėti „%s“), arba xfce4-session neteisingai įdiegta."
 
-#: xfce4-session/xfsm-manager.c:635
+#: xfce4-session/xfsm-manager.c:618
 #, c-format
 msgid ""
 "The specified failsafe session (\"%s\") is not marked as a failsafe session."
 msgstr "Nurodytas gedimams atsparus seansas („%s“) nėra pažymėtas kaip gedimams atsparus seansas."
 
-#: xfce4-session/xfsm-manager.c:677
+#: xfce4-session/xfsm-manager.c:660
 msgid "The list of applications in the failsafe session is empty."
 msgstr "Gedimams atsparaus seanso programų sąrašas tuščias."
 
-#: xfce4-session/xfsm-manager.c:761
+#: xfce4-session/xfsm-manager.c:744
 msgid "Name for the new session"
 msgstr "Naujo seanso pavadinimas"
 
 #. FIXME: migrate this into the splash screen somehow so the
 #. * window doesn't look ugly (right now no WM is running, so it
 #. * won't have window decorations).
-#: xfce4-session/xfsm-manager.c:838
+#: xfce4-session/xfsm-manager.c:820
 msgid "Session Manager Error"
 msgstr "Seansų tvarkytuvės klaida"
 
-#: xfce4-session/xfsm-manager.c:839
+#: xfce4-session/xfsm-manager.c:821
 msgid "Unable to load a failsafe session"
 msgstr "Nepavyko įkelti gedimams atsparaus seanso"
 
-#: xfce4-session/xfsm-manager.c:841
+#: xfce4-session/xfsm-manager.c:823
 msgid "_Quit"
 msgstr "_Išeiti"
 
-#: xfce4-session/xfsm-manager.c:1377
+#: xfce4-session/xfsm-manager.c:1350
 msgid "Shutdown Failed"
 msgstr "Išjungti nepavyko"
 
-#: xfce4-session/xfsm-manager.c:1380
+#: xfce4-session/xfsm-manager.c:1353
 msgid "Failed to suspend session"
 msgstr "Nepavyko pristabdyti seanso"
 
-#: xfce4-session/xfsm-manager.c:1382
+#: xfce4-session/xfsm-manager.c:1355
 msgid "Failed to hibernate session"
 msgstr "Nepavyko užmigdyti seanso"
 
-#: xfce4-session/xfsm-manager.c:1384
+#: xfce4-session/xfsm-manager.c:1357
 msgid "Failed to hybrid sleep session"
 msgstr "Nepavyko įvesti seanso į mišraus miego būseną"
 
-#: xfce4-session/xfsm-manager.c:1385
+#: xfce4-session/xfsm-manager.c:1358
 msgid "Failed to switch user"
 msgstr "Nepavyko perjungti naudotojo"
 
-#: xfce4-session/xfsm-manager.c:1753
+#: xfce4-session/xfsm-manager.c:1700
 msgid "Can only terminate clients when in the idle state"
 msgstr "Klientų darbą galima baigti tik neveiklumo būsenoje"
 
-#: xfce4-session/xfsm-manager.c:2570
+#: xfce4-session/xfsm-manager.c:2450
 msgid "Session manager must be in idle state when requesting a checkpoint"
 msgstr "Kai prašoma įrašyto kontrolinio taško, seansų tvarkytuvė turi būti neveiklumo būsenoje"
 
-#: xfce4-session/xfsm-manager.c:2643 xfce4-session/xfsm-manager.c:2663
+#: xfce4-session/xfsm-manager.c:2523 xfce4-session/xfsm-manager.c:2543
 msgid "Session manager must be in idle state when requesting a shutdown"
 msgstr "Kai prašoma išjungti, seansų tvarkytuvė turi būti neveiklumo būsenoje"
 
-#: xfce4-session/xfsm-manager.c:2700
+#: xfce4-session/xfsm-manager.c:2580
 msgid "Session manager must be in idle state when requesting a restart"
 msgstr "Kai prašoma paleisti iš naujo, seansų tvarkytuvė privalo būti neveiklumo būsenoje"
 
-#: xfce4-session/xfsm-manager.c:2736 xfce4-session/xfsm-manager.c:2775
-#: xfce4-session/xfsm-manager.c:2813
+#: xfce4-session/xfsm-manager.c:2616 xfce4-session/xfsm-manager.c:2655
+#: xfce4-session/xfsm-manager.c:2693
 msgid "Session manager must be in idle state when requesting a sleep"
 msgstr "Kai prašoma miego būsenos, seansų tvarkytuvė privalo būti neveiklumo būsenoje"
 
-#: xfce4-session/xfsm-manager.c:2940
+#: xfce4-session/xfsm-manager.c:2820
 msgid "Session manager must be in idle state when requesting a user switch"
 msgstr "Kai prašoma perjungti naudotoją, seansų tvarkytuvė privalo būti neveiklumo būsenoje"
 
@@ -596,7 +588,7 @@ msgstr "Įvyko klaida"
 msgid "Shutdown is blocked by the kiosk settings"
 msgstr "Išjungimas užblokuotas „kiosk“ nustatymuose"
 
-#: xfce4-session/xfsm-shutdown.c:219
+#: xfce4-session/xfsm-shutdown.c:458
 #, c-format
 msgid "Unknown shutdown method %d"
 msgstr "Nežinomas išjungimo būdas %d"
