@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce4-session\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-17 12:57+0200\n"
+"POT-Creation-Date: 2026-11-30 12:57+0100\n"
 "PO-Revision-Date: 2013-07-02 20:44+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2024-2026\n"
 "Language-Team: Romanian (http://app.transifex.com/xfce/xfce4-session/language/ro/)\n"
@@ -25,7 +25,7 @@ msgstr ""
 msgid "Xfce Session"
 msgstr "Sesiune Xfce"
 
-#: xfce.desktop.in:5 xfce-wayland.desktop.in:5
+#: xfce.desktop.in:5
 msgid "Use this session to run Xfce as your desktop environment"
 msgstr "Utilizați această sesiune pentru a rula Xfce ca mediu grafic de birou"
 
@@ -33,75 +33,67 @@ msgstr "Utilizați această sesiune pentru a rula Xfce ca mediu grafic de birou"
 msgid "xfce;session;desktop;environment;window manager;gui;"
 msgstr "xfce;sesiune;birou;mediu;administrator ferestre;interfață grafică;"
 
-#: xfce-wayland.desktop.in:4
-msgid "Xfce Session (Wayland)"
-msgstr "Sesiune Xfce (Wayland)"
-
-#: xfce-wayland.desktop.in:10
-msgid "xfce;wayland;desktop;environment;session;"
-msgstr "xfce;wayland;mediu;birou;sesiune;"
-
-#: libxfce4session-client/xfce-session-client-dbus.c:551
+#: libxfce4session-client/xfce-session-client-dbus.c:746
 msgid "(unknown)"
 msgstr "(nu se cunoaște)"
 
-#: libxfce4session-client/xfce-session-client-dbus.c:554
+#: libxfce4session-client/xfce-session-client-dbus.c:749
 #, c-format
 msgid "Application '%s' cancelled logout"
 msgstr "Aplicația „%s” a anulat ieșirea din sesiune"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:260
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:230
 msgid ""
 "Your compositor does not support the xdg-session-management-v1 protocol; "
 "attempting to fall back to the DBus interface"
 msgstr "Compozitorul dvs. nu acceptă protocolul xdg-session-management-v1; se încearcă revenirea la interfața DBus"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:315
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:285
 msgid "Compositor failed to respond to registration attempt in time"
 msgstr "Compozitorul nu a răspuns la timp la încercarea de înregistrare"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:336
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:308
 msgid "Another application took over the session during registration"
 msgstr "O altă aplicație a preluat controlul asupra sesiunii în timpul înregistrării"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:346
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:318
 msgid "Compositor did not respond with a client ID"
 msgstr "Compozitorul nu a răspuns cu un ID de client"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:748
+#: libxfce4session-client/xfce-session-client-xsmp.c:773
 #, c-format
 msgid "Failed to connect to the session manager: %s"
 msgstr "Conectarea la administratorul de sesiune a eșuat: %s"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:757
+#: libxfce4session-client/xfce-session-client-xsmp.c:781
 msgid "Session manager did not return a valid client id"
 msgstr "Administratorul de sesiune nu a returnat un ID valid de client"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "Session management client ID"
 msgstr "ID-ul clientului administratorului de sesiune"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "ID"
 msgstr "ID"
 
-#: libxfce4session-client/xfce-session-client.c:1049
+#: libxfce4session-client/xfce-session-client.c:1067
 msgid "Disable session management"
 msgstr "Dezactivare administrare de sesiune"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Session management options"
 msgstr "Opțiuni pentru administrarea sesiunii"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Show session management options"
 msgstr "Afișează opțiunile de administrare a sesiunii"
 
-#: libxfsm/xfsm-util.c:371
+#: libxfsm/xfsm-util.c:377
 msgid "Session"
 msgstr "Sesiune"
 
-#: libxfsm/xfsm-util.c:382
+#: libxfsm/xfsm-util.c:388
 msgid "Last accessed"
 msgstr "Ultima accesată"
 
@@ -117,23 +109,23 @@ msgstr "ID SOCLU"
 msgid "Version information"
 msgstr "Detalii despre versiune"
 
-#: settings/main.c:115 xfce4-session/main.c:369
+#: settings/main.c:115 xfce4-session/main.c:373
 #, c-format
 msgid "Type '%s --help' for usage."
 msgstr "Încercați «%s --help» pentru detalii de utilizare."
 
-#: settings/main.c:129 xfce4-session/main.c:379
+#: settings/main.c:129 xfce4-session/main.c:383
 #: xfce4-session-logout/main.c:121
 msgid "The Xfce development team. All rights reserved."
 msgstr "Echipa de dezvoltare Xfce. Toate drepturile sunt rezervate."
 
-#: settings/main.c:130 xfce4-session/main.c:380
+#: settings/main.c:130 xfce4-session/main.c:384
 #: xfce4-session-logout/main.c:124
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "Raportați problemele la <%s>."
 
-#: settings/main.c:138 xfce4-session/main.c:388
+#: settings/main.c:138
 msgid "Unable to contact settings server"
 msgstr "Nu s-a putut contacta serverul opțiunilor"
 
@@ -174,7 +166,7 @@ msgid "Unable to save the session"
 msgstr "Nu s-a putut salva sesiunea"
 
 #: settings/session-editor.c:135 settings/session-editor.c:318
-#: xfce4-session/xfsm-manager.c:1387 settings/xfce4-session-settings.ui:95
+#: xfce4-session/xfsm-manager.c:1360 settings/xfce4-session-settings.ui:95
 msgid "_Close"
 msgstr "_Închide"
 
@@ -193,7 +185,7 @@ msgid "Are you sure you want to empty the session cache?"
 msgstr "Sigur doriți să goliți cache-ul sesiunii?"
 
 #: settings/session-editor.c:198 settings/session-editor.c:290
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:748
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:731
 #: xfce4-session/xfsm-logout-dialog.c:218
 msgid "_Cancel"
 msgstr "_Renunță"
@@ -254,7 +246,7 @@ msgstr "Program"
 msgid "Restart Style"
 msgstr "Tip de repornire"
 
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:749
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:732
 msgid "_OK"
 msgstr "_Ok"
 
@@ -464,7 +456,7 @@ msgstr "Continuă oricum"
 msgid "Try again"
 msgstr "Reîncearcă"
 
-#: xfce4-session/xfsm-manager.c:610
+#: xfce4-session/xfsm-manager.c:593
 #, c-format
 msgid ""
 "Unable to determine failsafe session name.  Possible causes: xfconfd isn't "
@@ -473,77 +465,77 @@ msgid ""
 "incorrectly."
 msgstr "Nu s-a putut determina numele sesiunii de rezervă. Cauze posibile: «xfconfd» nu e pornit (problemă de opțiuni D-Bus), variabila de mediu $XDG_CONFIG_DIRS e incorectă (trebuie să includă „%s”) ori o instalare xfce4-session incorectă."
 
-#: xfce4-session/xfsm-manager.c:635
+#: xfce4-session/xfsm-manager.c:618
 #, c-format
 msgid ""
 "The specified failsafe session (\"%s\") is not marked as a failsafe session."
 msgstr "Sesiunea de rezervă specificată („%s”) nu este marcată ca sesiune de rezervă."
 
-#: xfce4-session/xfsm-manager.c:677
+#: xfce4-session/xfsm-manager.c:660
 msgid "The list of applications in the failsafe session is empty."
 msgstr "Lista aplicațiilor din sesiunea de rezervă este goală."
 
-#: xfce4-session/xfsm-manager.c:761
+#: xfce4-session/xfsm-manager.c:744
 msgid "Name for the new session"
 msgstr "Nume pentru noua sesiune"
 
 #. FIXME: migrate this into the splash screen somehow so the
 #. * window doesn't look ugly (right now no WM is running, so it
 #. * won't have window decorations).
-#: xfce4-session/xfsm-manager.c:838
+#: xfce4-session/xfsm-manager.c:820
 msgid "Session Manager Error"
 msgstr "Eroare a administratorului de sesiune"
 
-#: xfce4-session/xfsm-manager.c:839
+#: xfce4-session/xfsm-manager.c:821
 msgid "Unable to load a failsafe session"
 msgstr "Nu s-a putut încărca sesiunea de rezervă"
 
-#: xfce4-session/xfsm-manager.c:841
+#: xfce4-session/xfsm-manager.c:823
 msgid "_Quit"
 msgstr "_Ieșire"
 
-#: xfce4-session/xfsm-manager.c:1377
+#: xfce4-session/xfsm-manager.c:1350
 msgid "Shutdown Failed"
 msgstr "Oprirea a eșuat"
 
-#: xfce4-session/xfsm-manager.c:1380
+#: xfce4-session/xfsm-manager.c:1353
 msgid "Failed to suspend session"
 msgstr "Suspendarea sesiunii a eșuat"
 
-#: xfce4-session/xfsm-manager.c:1382
+#: xfce4-session/xfsm-manager.c:1355
 msgid "Failed to hibernate session"
 msgstr "Hibernarea sesiunii a eșuat"
 
-#: xfce4-session/xfsm-manager.c:1384
+#: xfce4-session/xfsm-manager.c:1357
 msgid "Failed to hybrid sleep session"
 msgstr "Hibernarea hibridă a sesiunii a eșuat"
 
-#: xfce4-session/xfsm-manager.c:1385
+#: xfce4-session/xfsm-manager.c:1358
 msgid "Failed to switch user"
 msgstr "Schimbarea utilizatorului a eșuat"
 
-#: xfce4-session/xfsm-manager.c:1753
+#: xfce4-session/xfsm-manager.c:1700
 msgid "Can only terminate clients when in the idle state"
 msgstr "Clienții pot fi terminați doar când sunt inactivi"
 
-#: xfce4-session/xfsm-manager.c:2570
+#: xfce4-session/xfsm-manager.c:2450
 msgid "Session manager must be in idle state when requesting a checkpoint"
 msgstr "Administratorul de sesiune trebuie să fie inactiv când se cere un punct de control"
 
-#: xfce4-session/xfsm-manager.c:2643 xfce4-session/xfsm-manager.c:2663
+#: xfce4-session/xfsm-manager.c:2523 xfce4-session/xfsm-manager.c:2543
 msgid "Session manager must be in idle state when requesting a shutdown"
 msgstr "Administratorul de sesiune trebuie să fie inactiv când se cere oprirea"
 
-#: xfce4-session/xfsm-manager.c:2700
+#: xfce4-session/xfsm-manager.c:2580
 msgid "Session manager must be in idle state when requesting a restart"
 msgstr "Administratorul de sesiune trebuie să fie inactiv când se cere repornirea"
 
-#: xfce4-session/xfsm-manager.c:2736 xfce4-session/xfsm-manager.c:2775
-#: xfce4-session/xfsm-manager.c:2813
+#: xfce4-session/xfsm-manager.c:2616 xfce4-session/xfsm-manager.c:2655
+#: xfce4-session/xfsm-manager.c:2693
 msgid "Session manager must be in idle state when requesting a sleep"
 msgstr "Administratorul de sesiune trebuie să fie inactiv când se cere suspendarea/hibernarea"
 
-#: xfce4-session/xfsm-manager.c:2940
+#: xfce4-session/xfsm-manager.c:2820
 msgid "Session manager must be in idle state when requesting a user switch"
 msgstr "Administratorul de sesiune trebuie să fie inactiv când se cere schimbarea utilizatorului"
 
@@ -596,7 +588,7 @@ msgstr "A apărut o eroare"
 msgid "Shutdown is blocked by the kiosk settings"
 msgstr "Oprirea este blocată în modul de operare de tip chioșc"
 
-#: xfce4-session/xfsm-shutdown.c:219
+#: xfce4-session/xfsm-shutdown.c:458
 #, c-format
 msgid "Unknown shutdown method %d"
 msgstr "Metodă necunoscută de oprire %d"
