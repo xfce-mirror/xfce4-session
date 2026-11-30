@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce4-session\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-17 12:57+0200\n"
+"POT-Creation-Date: 2026-11-30 12:57+0100\n"
 "PO-Revision-Date: 2013-07-02 20:44+0000\n"
 "Last-Translator: Quentin PAGÈS, 2020-2021,2023-2026\n"
 "Language-Team: Occitan (post 1500) (http://app.transifex.com/xfce/xfce4-session/language/oc/)\n"
@@ -24,7 +24,7 @@ msgstr ""
 msgid "Xfce Session"
 msgstr "Session Xfce"
 
-#: xfce.desktop.in:5 xfce-wayland.desktop.in:5
+#: xfce.desktop.in:5
 msgid "Use this session to run Xfce as your desktop environment"
 msgstr "Utilizatz aquesta session per executar Xfce coma environament de burèu"
 
@@ -32,75 +32,67 @@ msgstr "Utilizatz aquesta session per executar Xfce coma environament de burèu"
 msgid "xfce;session;desktop;environment;window manager;gui;"
 msgstr "xfce;session;sesilha;burèu;environament;fenèstra;gestionari;giu;"
 
-#: xfce-wayland.desktop.in:4
-msgid "Xfce Session (Wayland)"
-msgstr "Session Xfce (Wayland)"
-
-#: xfce-wayland.desktop.in:10
-msgid "xfce;wayland;desktop;environment;session;"
-msgstr "xfce;wayland;burèu;environament;session;"
-
-#: libxfce4session-client/xfce-session-client-dbus.c:551
+#: libxfce4session-client/xfce-session-client-dbus.c:746
 msgid "(unknown)"
 msgstr "(desconegut)"
 
-#: libxfce4session-client/xfce-session-client-dbus.c:554
+#: libxfce4session-client/xfce-session-client-dbus.c:749
 #, c-format
 msgid "Application '%s' cancelled logout"
 msgstr "L’aplicacion « %s » a anullat la desconnexion"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:260
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:230
 msgid ""
 "Your compositor does not support the xdg-session-management-v1 protocol; "
 "attempting to fall back to the DBus interface"
 msgstr "Vòstre compositor pren pas en carga lo protocòl xdg-session-management-v1 ; temptativa de bascular cap a l’interfàcia DBus"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:315
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:285
 msgid "Compositor failed to respond to registration attempt in time"
 msgstr "Lo compositor a pas respondut a la temptativa d’inscripcion a temps"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:336
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:308
 msgid "Another application took over the session during registration"
 msgstr "Una autra aplicacion a pres lo contraròtle de la session pendent l’enregistrament"
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:346
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:318
 msgid "Compositor did not respond with a client ID"
 msgstr "Lo compositor a pas respondut amb un ID client"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:748
+#: libxfce4session-client/xfce-session-client-xsmp.c:773
 #, c-format
 msgid "Failed to connect to the session manager: %s"
 msgstr "Impossible de se connectar al gestionari de sesilha : %s"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:757
+#: libxfce4session-client/xfce-session-client-xsmp.c:781
 msgid "Session manager did not return a valid client id"
 msgstr "Lo gestionari de sesilha a pas tornat un id client valable"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "Session management client ID"
 msgstr "ID client del gestionari de sesilha"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "ID"
 msgstr "ID"
 
-#: libxfce4session-client/xfce-session-client.c:1049
+#: libxfce4session-client/xfce-session-client.c:1067
 msgid "Disable session management"
 msgstr "Desactivar lo gestionari de sesilha"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Session management options"
 msgstr "Opcions del gestionari de sesilha"
 
-#: libxfce4session-client/xfce-session-client.c:1065
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Show session management options"
 msgstr "Afichar las opcions del gestionari de sesilha"
 
-#: libxfsm/xfsm-util.c:371
+#: libxfsm/xfsm-util.c:377
 msgid "Session"
 msgstr "Session"
 
-#: libxfsm/xfsm-util.c:382
+#: libxfsm/xfsm-util.c:388
 msgid "Last accessed"
 msgstr "Darrièr accès"
 
@@ -116,23 +108,23 @@ msgstr "ID SOCKET"
 msgid "Version information"
 msgstr "Informacion sus la version"
 
-#: settings/main.c:115 xfce4-session/main.c:369
+#: settings/main.c:115 xfce4-session/main.c:373
 #, c-format
 msgid "Type '%s --help' for usage."
 msgstr "Picatz '%s --help' per afichar l'ajuda."
 
-#: settings/main.c:129 xfce4-session/main.c:379
+#: settings/main.c:129 xfce4-session/main.c:383
 #: xfce4-session-logout/main.c:121
 msgid "The Xfce development team. All rights reserved."
 msgstr "L'equipa de desvolopament Xfce. Totes los dreches reservats."
 
-#: settings/main.c:130 xfce4-session/main.c:380
+#: settings/main.c:130 xfce4-session/main.c:384
 #: xfce4-session-logout/main.c:124
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "Senhalatz tot bug a <%s>."
 
-#: settings/main.c:138 xfce4-session/main.c:388
+#: settings/main.c:138
 msgid "Unable to contact settings server"
 msgstr "Impossible de contactar lo servidor de configuracion"
 
@@ -173,7 +165,7 @@ msgid "Unable to save the session"
 msgstr "Impossible d'enregistrar la session"
 
 #: settings/session-editor.c:135 settings/session-editor.c:318
-#: xfce4-session/xfsm-manager.c:1387 settings/xfce4-session-settings.ui:95
+#: xfce4-session/xfsm-manager.c:1360 settings/xfce4-session-settings.ui:95
 msgid "_Close"
 msgstr "_Tampar"
 
@@ -192,7 +184,7 @@ msgid "Are you sure you want to empty the session cache?"
 msgstr "Volètz  vertadièrament voidar l'escondedor de las session ?"
 
 #: settings/session-editor.c:198 settings/session-editor.c:290
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:748
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:731
 #: xfce4-session/xfsm-logout-dialog.c:218
 msgid "_Cancel"
 msgstr "_Anullar"
@@ -253,7 +245,7 @@ msgstr "Programa"
 msgid "Restart Style"
 msgstr "Tipe d'aviada"
 
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:749
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:732
 msgid "_OK"
 msgstr "_D'acòrdi"
 
@@ -463,7 +455,7 @@ msgstr "Contunhar malgrat tot"
 msgid "Try again"
 msgstr "Tornar ensajar"
 
-#: xfce4-session/xfsm-manager.c:610
+#: xfce4-session/xfsm-manager.c:593
 #, c-format
 msgid ""
 "Unable to determine failsafe session name.  Possible causes: xfconfd isn't "
@@ -472,77 +464,77 @@ msgid ""
 "incorrectly."
 msgstr "Impossible de determinar lo nom de la session  sens fracàs. Causas possiblas : xfconfd fonciona pas (problèma de configuracion D-Bus); la variabla d'environament $XDG_CONFIG_DIRS es pas definida corrèctament (deu conténer « %s ») ; o xfce4-session es pas installat corrèctament."
 
-#: xfce4-session/xfsm-manager.c:635
+#: xfce4-session/xfsm-manager.c:618
 #, c-format
 msgid ""
 "The specified failsafe session (\"%s\") is not marked as a failsafe session."
 msgstr "La session sens fracàs (« %s ») es pas marcada coma tala."
 
-#: xfce4-session/xfsm-manager.c:677
+#: xfce4-session/xfsm-manager.c:660
 msgid "The list of applications in the failsafe session is empty."
 msgstr "La lista d'aplicacions de la session sens fracàs es voida."
 
-#: xfce4-session/xfsm-manager.c:761
+#: xfce4-session/xfsm-manager.c:744
 msgid "Name for the new session"
 msgstr "Nom per la session novèla"
 
 #. FIXME: migrate this into the splash screen somehow so the
 #. * window doesn't look ugly (right now no WM is running, so it
 #. * won't have window decorations).
-#: xfce4-session/xfsm-manager.c:838
+#: xfce4-session/xfsm-manager.c:820
 msgid "Session Manager Error"
 msgstr "Error del gestionari de sessions"
 
-#: xfce4-session/xfsm-manager.c:839
+#: xfce4-session/xfsm-manager.c:821
 msgid "Unable to load a failsafe session"
 msgstr "Impossible de cargar una session sens fracàs"
 
-#: xfce4-session/xfsm-manager.c:841
+#: xfce4-session/xfsm-manager.c:823
 msgid "_Quit"
 msgstr "_Quitar"
 
-#: xfce4-session/xfsm-manager.c:1377
+#: xfce4-session/xfsm-manager.c:1350
 msgid "Shutdown Failed"
 msgstr "Mesa fòra tension fracassada"
 
-#: xfce4-session/xfsm-manager.c:1380
+#: xfce4-session/xfsm-manager.c:1353
 msgid "Failed to suspend session"
 msgstr "Impossible de metre en velha la session"
 
-#: xfce4-session/xfsm-manager.c:1382
+#: xfce4-session/xfsm-manager.c:1355
 msgid "Failed to hibernate session"
 msgstr "Impossible de metre en ivernacion la session"
 
-#: xfce4-session/xfsm-manager.c:1384
+#: xfce4-session/xfsm-manager.c:1357
 msgid "Failed to hybrid sleep session"
 msgstr "Fracàs del passatge en velha ibrida"
 
-#: xfce4-session/xfsm-manager.c:1385
+#: xfce4-session/xfsm-manager.c:1358
 msgid "Failed to switch user"
 msgstr "Cambiament d’utilizaire pas reüssit"
 
-#: xfce4-session/xfsm-manager.c:1753
+#: xfce4-session/xfsm-manager.c:1700
 msgid "Can only terminate clients when in the idle state"
 msgstr "La tampadura de clients es pas possible qu'en mòde Espèra"
 
-#: xfce4-session/xfsm-manager.c:2570
+#: xfce4-session/xfsm-manager.c:2450
 msgid "Session manager must be in idle state when requesting a checkpoint"
 msgstr "Lo gestionari de sessions deu èsser en mòde espèra al moment d'una requèsta d'un punt de contraròtle"
 
-#: xfce4-session/xfsm-manager.c:2643 xfce4-session/xfsm-manager.c:2663
+#: xfce4-session/xfsm-manager.c:2523 xfce4-session/xfsm-manager.c:2543
 msgid "Session manager must be in idle state when requesting a shutdown"
 msgstr "Lo gestionari de sessions deu èsser en mòde espèra al moment d'una requèsta de mesa fòra tension"
 
-#: xfce4-session/xfsm-manager.c:2700
+#: xfce4-session/xfsm-manager.c:2580
 msgid "Session manager must be in idle state when requesting a restart"
 msgstr "Lo gestionari de session deu èsser a l’estat de repaus pendent una requèsta de reaviament"
 
-#: xfce4-session/xfsm-manager.c:2736 xfce4-session/xfsm-manager.c:2775
-#: xfce4-session/xfsm-manager.c:2813
+#: xfce4-session/xfsm-manager.c:2616 xfce4-session/xfsm-manager.c:2655
+#: xfce4-session/xfsm-manager.c:2693
 msgid "Session manager must be in idle state when requesting a sleep"
 msgstr "Lo gestionari de session deu èsser en estat inactiu pendent una requèsta d’endormir"
 
-#: xfce4-session/xfsm-manager.c:2940
+#: xfce4-session/xfsm-manager.c:2820
 msgid "Session manager must be in idle state when requesting a user switch"
 msgstr "Lo gestionari de session deu èsser en estat inactiu pendent una requèsta de cambiament d’utilizaire"
 
@@ -595,7 +587,7 @@ msgstr "Una error s'es producha"
 msgid "Shutdown is blocked by the kiosk settings"
 msgstr "La mesa fòra tension es blocada pels paramètres del quiòsque"
 
-#: xfce4-session/xfsm-shutdown.c:219
+#: xfce4-session/xfsm-shutdown.c:458
 #, c-format
 msgid "Unknown shutdown method %d"
 msgstr "Metòde %d de mesa fòra tension desconeguda"
