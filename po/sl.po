@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce4-session\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-10-09 00:55+0200\n"
+"POT-Creation-Date: 2026-11-30 12:57+0100\n"
 "PO-Revision-Date: 2013-07-02 20:44+0000\n"
 "Last-Translator: Dejweed, 2025-2026\n"
 "Language-Team: Slovenian (http://app.transifex.com/xfce/xfce4-session/language/sl/)\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Xfce Session"
 msgstr "Xfce Seja"
 
-#: xfce.desktop.in:5 xfce-wayland.desktop.in:5
+#: xfce.desktop.in:5
 msgid "Use this session to run Xfce as your desktop environment"
 msgstr "Uporabite to sejo za zagon Xfce namizja"
 
@@ -34,74 +34,67 @@ msgstr "Uporabite to sejo za zagon Xfce namizja"
 msgid "xfce;session;desktop;environment;window manager;gui;"
 msgstr "xfce;seja;namizje;okolje;upravljalnik oken;gui;"
 
-#: xfce-wayland.desktop.in:4
-msgid "Xfce Session (Wayland)"
-msgstr "Xfce seja (Wayland)"
-
-#: xfce-wayland.desktop.in:10
-msgid "xfce;wayland;desktop;environment;session;"
-msgstr "xfce;wayland;namizje;okolje;seja;"
-
-#: libxfce4session-client/xfce-session-client-dbus.c:530
+#: libxfce4session-client/xfce-session-client-dbus.c:746
 msgid "(unknown)"
 msgstr "(neznano)"
 
-#: libxfce4session-client/xfce-session-client-dbus.c:533
+#: libxfce4session-client/xfce-session-client-dbus.c:749
 #, c-format
 msgid "Application '%s' cancelled logout"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:260
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:230
 msgid ""
-"Your compositor does not support the xdg-session-management-v1 protocol"
+"Your compositor does not support the xdg-session-management-v1 protocol; "
+"attempting to fall back to the DBus interface"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:307
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:285
 msgid "Compositor failed to respond to registration attempt in time"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:328
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:308
 msgid "Another application took over the session during registration"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-wl-xdg.c:338
+#: libxfce4session-client/xfce-session-client-wl-xdg.c:318
 msgid "Compositor did not respond with a client ID"
 msgstr ""
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:748
+#: libxfce4session-client/xfce-session-client-xsmp.c:773
 #, c-format
 msgid "Failed to connect to the session manager: %s"
 msgstr "Povezovanje z upravljalnikom seje ni uspelo: %s"
 
-#: libxfce4session-client/xfce-session-client-xsmp.c:757
+#: libxfce4session-client/xfce-session-client-xsmp.c:781
 msgid "Session manager did not return a valid client id"
 msgstr "Upravljalnik seje ni vrnil veljavnega identifikatorja odjemalca"
 
-#: libxfce4session-client/xfce-session-client.c:1031
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "Session management client ID"
 msgstr "ID odjemalca upravljalnika seje"
 
-#: libxfce4session-client/xfce-session-client.c:1031
+#: libxfce4session-client/xfce-session-client.c:1066
 msgid "ID"
 msgstr "ID"
 
-#: libxfce4session-client/xfce-session-client.c:1032
+#: libxfce4session-client/xfce-session-client.c:1067
 msgid "Disable session management"
 msgstr "Onemogoči upravljalnik seje"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Session management options"
 msgstr "Možnosti upravljalnika seje"
 
-#: libxfce4session-client/xfce-session-client.c:1048
+#: libxfce4session-client/xfce-session-client.c:1083
 msgid "Show session management options"
 msgstr "Prikaži možnosti upravljalnika seje"
 
-#: libxfsm/xfsm-util.c:371
+#: libxfsm/xfsm-util.c:377
 msgid "Session"
 msgstr "Seja"
 
-#: libxfsm/xfsm-util.c:382
+#: libxfsm/xfsm-util.c:388
 msgid "Last accessed"
 msgstr "Zadnji dostop"
 
@@ -117,23 +110,23 @@ msgstr "ID VTIČA"
 msgid "Version information"
 msgstr "Podatki o različici"
 
-#: settings/main.c:115 xfce4-session/main.c:369
+#: settings/main.c:115 xfce4-session/main.c:373
 #, c-format
 msgid "Type '%s --help' for usage."
 msgstr "Za navodila o uporabi zaženite ukaz \"%s --help\"."
 
-#: settings/main.c:129 xfce4-session/main.c:379
+#: settings/main.c:129 xfce4-session/main.c:383
 #: xfce4-session-logout/main.c:121
 msgid "The Xfce development team. All rights reserved."
 msgstr "Xfce razvojna ekipa. Vse pravice pridržane."
 
-#: settings/main.c:130 xfce4-session/main.c:380
+#: settings/main.c:130 xfce4-session/main.c:384
 #: xfce4-session-logout/main.c:124
 #, c-format
 msgid "Please report bugs to <%s>."
 msgstr "Prosim, poročajte napake na <%s>."
 
-#: settings/main.c:138 xfce4-session/main.c:388
+#: settings/main.c:138
 msgid "Unable to contact settings server"
 msgstr "S strežnikom nastavitev ni mogoče vzpostavi stika"
 
@@ -174,7 +167,7 @@ msgid "Unable to save the session"
 msgstr "Seje ni bilo mogoče shraniti"
 
 #: settings/session-editor.c:135 settings/session-editor.c:318
-#: xfce4-session/xfsm-manager.c:1368 settings/xfce4-session-settings.ui:95
+#: xfce4-session/xfsm-manager.c:1360 settings/xfce4-session-settings.ui:95
 msgid "_Close"
 msgstr "_Zapri"
 
@@ -193,7 +186,7 @@ msgid "Are you sure you want to empty the session cache?"
 msgstr "Ali ste prepričani, da želite izprazniti predpomnilnik seje?"
 
 #: settings/session-editor.c:198 settings/session-editor.c:290
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:743
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:731
 #: xfce4-session/xfsm-logout-dialog.c:218
 msgid "_Cancel"
 msgstr "P_rekliči"
@@ -254,7 +247,7 @@ msgstr "Program"
 msgid "Restart Style"
 msgstr "Vrsta zagona"
 
-#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:744
+#: settings/xfae-dialog.c:70 xfce4-session/xfsm-manager.c:732
 msgid "_OK"
 msgstr "_V redu"
 
@@ -464,7 +457,7 @@ msgstr "Vseeno nadaljuj"
 msgid "Try again"
 msgstr "Poskusite ponovno"
 
-#: xfce4-session/xfsm-manager.c:605
+#: xfce4-session/xfsm-manager.c:593
 #, c-format
 msgid ""
 "Unable to determine failsafe session name.  Possible causes: xfconfd isn't "
@@ -473,77 +466,77 @@ msgid ""
 "incorrectly."
 msgstr "Ni bilo mogoče določiti imena zasilne seje. Možni razlogi: xfconfd ni zagnan (napaka v namestitvi D-Bus); okoljska spremenljivka $XDG_CONFIG_DIRS je nastavljena na napačno vrednost (mora vključevati \"%s\"), ali pa je paket xfce4-session napačno nameščen."
 
-#: xfce4-session/xfsm-manager.c:630
+#: xfce4-session/xfsm-manager.c:618
 #, c-format
 msgid ""
 "The specified failsafe session (\"%s\") is not marked as a failsafe session."
 msgstr "Navedena zasilna seja (\"%s\") ni označena kot zasilna seja."
 
-#: xfce4-session/xfsm-manager.c:672
+#: xfce4-session/xfsm-manager.c:660
 msgid "The list of applications in the failsafe session is empty."
 msgstr "Seznam programov v zasilni seji je prazen."
 
-#: xfce4-session/xfsm-manager.c:756
+#: xfce4-session/xfsm-manager.c:744
 msgid "Name for the new session"
 msgstr "Ime nove seje"
 
 #. FIXME: migrate this into the splash screen somehow so the
 #. * window doesn't look ugly (right now no WM is running, so it
 #. * won't have window decorations).
-#: xfce4-session/xfsm-manager.c:833
+#: xfce4-session/xfsm-manager.c:820
 msgid "Session Manager Error"
 msgstr "Napaka upravljalnika seje"
 
-#: xfce4-session/xfsm-manager.c:834
+#: xfce4-session/xfsm-manager.c:821
 msgid "Unable to load a failsafe session"
 msgstr "Ni bilo mogoče naložiti zasilne seje"
 
-#: xfce4-session/xfsm-manager.c:836
+#: xfce4-session/xfsm-manager.c:823
 msgid "_Quit"
 msgstr "_Končaj"
 
-#: xfce4-session/xfsm-manager.c:1358
+#: xfce4-session/xfsm-manager.c:1350
 msgid "Shutdown Failed"
 msgstr "Izklapljanje ni uspelo"
 
-#: xfce4-session/xfsm-manager.c:1361
+#: xfce4-session/xfsm-manager.c:1353
 msgid "Failed to suspend session"
 msgstr "Ni bilo mogoče preiti v stanje pripravljenosti"
 
-#: xfce4-session/xfsm-manager.c:1363
+#: xfce4-session/xfsm-manager.c:1355
 msgid "Failed to hibernate session"
 msgstr "Ni bilo mogoče preiti v mirovanje"
 
-#: xfce4-session/xfsm-manager.c:1365
+#: xfce4-session/xfsm-manager.c:1357
 msgid "Failed to hybrid sleep session"
 msgstr "Neuspelo hibridno spanje za sejo"
 
-#: xfce4-session/xfsm-manager.c:1366
+#: xfce4-session/xfsm-manager.c:1358
 msgid "Failed to switch user"
 msgstr "Napaka pri zamenjavi uporabnika"
 
-#: xfce4-session/xfsm-manager.c:1734
+#: xfce4-session/xfsm-manager.c:1700
 msgid "Can only terminate clients when in the idle state"
 msgstr "Samo v nedejavnem načinu je mogoče uničiti odjemalce"
 
-#: xfce4-session/xfsm-manager.c:2522
+#: xfce4-session/xfsm-manager.c:2450
 msgid "Session manager must be in idle state when requesting a checkpoint"
 msgstr "Upravljalnik seje ne sme biti dfejaven, ko zahteva nadzorno točko"
 
-#: xfce4-session/xfsm-manager.c:2595 xfce4-session/xfsm-manager.c:2615
+#: xfce4-session/xfsm-manager.c:2523 xfce4-session/xfsm-manager.c:2543
 msgid "Session manager must be in idle state when requesting a shutdown"
 msgstr "Upravljalnik seje ne sme biti dejaven, ko zahteva zaustavitev sistema"
 
-#: xfce4-session/xfsm-manager.c:2652
+#: xfce4-session/xfsm-manager.c:2580
 msgid "Session manager must be in idle state when requesting a restart"
 msgstr "Upravljalnik seje ne sme biti dejaven, ko zahteva ponovni zagon sistema"
 
-#: xfce4-session/xfsm-manager.c:2688 xfce4-session/xfsm-manager.c:2727
-#: xfce4-session/xfsm-manager.c:2765
+#: xfce4-session/xfsm-manager.c:2616 xfce4-session/xfsm-manager.c:2655
+#: xfce4-session/xfsm-manager.c:2693
 msgid "Session manager must be in idle state when requesting a sleep"
 msgstr "Upravljalnik seje ne sme biti dejaven, ko zahteva spanje"
 
-#: xfce4-session/xfsm-manager.c:2892
+#: xfce4-session/xfsm-manager.c:2820
 msgid "Session manager must be in idle state when requesting a user switch"
 msgstr "Upravljanik seje ne sme biti dejaven, ko zahteva zamenjavo uporabnika"
 
@@ -596,7 +589,7 @@ msgstr "Prišlo je do napake"
 msgid "Shutdown is blocked by the kiosk settings"
 msgstr "Izklop sistema je blokiran v kiosk nastavitvah"
 
-#: xfce4-session/xfsm-shutdown.c:219
+#: xfce4-session/xfsm-shutdown.c:458
 #, c-format
 msgid "Unknown shutdown method %d"
 msgstr "Neznana metoda izklopa %d"
