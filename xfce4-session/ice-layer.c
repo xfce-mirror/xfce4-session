@@ -299,7 +299,7 @@ ice_setup_listeners (int num_listeners,
 {
   GIOChannel *channel;
   char *auth_setup_file;
-  gchar *command;
+  gchar *command, *escaped;
   FILE *cleanup_fp;
   FILE *setup_fp;
   int fd;
@@ -351,12 +351,14 @@ ice_setup_listeners (int num_listeners,
   fclose (cleanup_fp);
 
   /* setup ICE authority and remove setup file */
-  command = g_strdup_printf ("%s source %s", ICEAUTH_CMD, auth_setup_file);
+  escaped = g_shell_quote (auth_setup_file);
+  command = g_strdup_printf ("%s source %s", ICEAUTH_CMD, escaped);
   if (system (command) != 0)
     {
       g_warning ("Failed to setup the ICE authentication data, session "
                  "management might not work properly.");
     }
+  g_free (escaped);
   g_free (command);
   unlink (auth_setup_file);
   g_free (auth_setup_file);
@@ -367,14 +369,16 @@ ice_setup_listeners (int num_listeners,
 void
 ice_cleanup (void)
 {
-  gchar *command;
+  gchar *command, *escaped;
 
   g_return_if_fail (auth_cleanup_file != NULL);
 
   /* remove newly added ICE authority entries */
-  command = g_strdup_printf ("%s source %s", ICEAUTH_CMD, auth_cleanup_file);
+  escaped = g_shell_quote (auth_cleanup_file);
+  command = g_strdup_printf ("%s source %s", ICEAUTH_CMD, escaped);
   if (system (command))
     g_warning ("Failed to execute \"%s\"", command);
+  g_free (escaped);
   g_free (command);
 
   /* remove the cleanup file, no longer needed */
