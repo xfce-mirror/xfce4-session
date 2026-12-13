@@ -114,6 +114,8 @@ setup_environment (void)
   /* check access to $ICEAUTHORITY or $HOME/.ICEauthority if unset */
   if (g_getenv ("ICEAUTHORITY"))
     authfile = g_strdup (g_getenv ("ICEAUTHORITY"));
+  else if (g_getenv ("XDG_RUNTIME_DIR") != NULL)
+    authfile = g_build_filename (g_getenv ("XDG_RUNTIME_DIR"), "ICEauthority", NULL);
   else
     authfile = xfce_get_homefile (".ICEauthority", NULL);
   fd = open (authfile, O_RDWR | O_CREAT, 0600);
