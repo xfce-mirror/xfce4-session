@@ -336,6 +336,18 @@ xfsm_dbus_require_session (gint argc, gchar **argv)
   return FALSE;
 }
 
+G_GNUC_NORETURN
+static void
+quit_signal_received (int signum)
+{
+  /* exit() is not safe to call from a signal handler.  _exit() is, but does
+   * not run atexit() handlers. */
+  xfsm_startup_shutdown ();
+  xfconf_shutdown ();
+
+  _exit (0);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -362,6 +374,13 @@ main (int argc, char **argv)
       g_error_free (error);
       return EXIT_FAILURE;
     }
+
+  /* atexit() handlers are not called if the process exits due to a signal we
+   * do not handle. */
+  signal (SIGHUP, quit_signal_received);
+  signal (SIGINT, quit_signal_received);
+  signal (SIGQUIT, quit_signal_received);
+  signal (SIGTERM, quit_signal_received);
 
   atexit (xfconf_shutdown);
   atexit (xfsm_startup_shutdown);
