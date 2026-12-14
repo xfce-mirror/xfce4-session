@@ -224,6 +224,16 @@ xfsm_startup_init (XfconfChannel *channel)
   pid_t agentpid;
   gboolean gnome_keyring_found;
 
+#ifdef USE_SYSTEMD
+  if (LOGIND_RUNNING ()
+      && !g_spawn_command_line_sync ("systemctl --user start xfce-session.target", NULL, &cmdoutput, NULL, &error))
+    {
+      g_warning ("failed to start systemd unit xfce-session.target: %s. Output was %s", error->message, cmdoutput);
+      g_clear_error (&error);
+    }
+  g_clear_pointer (&cmdoutput, g_free);
+#endif
+
   /* if GNOME compatibility is enabled and gnome-keyring-daemon
    * is found, skip the gpg/ssh agent startup and wait for
    * gnome-keyring, which is probably what the user wants */
@@ -374,6 +384,19 @@ xfsm_startup_shutdown (void)
     {
       xfsm_gpg_agent_shutdown (FALSE);
     }
+
+#ifdef USE_SYSTEMD
+  GError *error = NULL;
+  gchar *cmdoutput = NULL;
+
+  if (LOGIND_RUNNING ()
+      && !g_spawn_command_line_sync ("systemctl --user stop xfce-session.target", NULL, &cmdoutput, NULL, &error))
+    {
+      g_warning ("failed to stop systemd unit xfce-session.target: %s. Output was %s", error->message, cmdoutput);
+      g_clear_error (&error);
+    }
+  g_clear_pointer (&cmdoutput, g_free);
+#endif
 }
 
 
