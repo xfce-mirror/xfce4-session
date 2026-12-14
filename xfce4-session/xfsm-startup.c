@@ -222,7 +222,7 @@ xfsm_startup_init (XfconfChannel *channel)
   gchar *cmdoutput = NULL;
   GError *error = NULL;
   pid_t agentpid;
-  gboolean gnome_keyring_found;
+  gboolean need_gpg_ssh_agent_startup = TRUE;
 
   /* if GNOME compatibility is enabled and gnome-keyring-daemon
    * is found, skip the gpg/ssh agent startup and wait for
@@ -230,125 +230,135 @@ xfsm_startup_init (XfconfChannel *channel)
   if (xfconf_channel_get_bool (channel, "/compat/LaunchGNOME", FALSE))
     {
       cmd = g_find_program_in_path ("gnome-keyring-daemon");
-      gnome_keyring_found = (cmd != NULL);
+      need_gpg_ssh_agent_startup = (cmd == NULL);
       g_free (cmd);
 
-      if (gnome_keyring_found)
+      if (!need_gpg_ssh_agent_startup)
         {
           g_message ("GNOME compatibility is enabled and gnome-keyring-daemon is "
                      "found on the system. Skipping gpg/ssh-agent startup.");
-          return;
         }
     }
 
-  if (xfconf_channel_get_bool (channel, "/startup/gpg-agent/enabled", TRUE))
+  if (need_gpg_ssh_agent_startup)
     {
-      gpg_agent_path = g_find_program_in_path ("gpg-agent");
-      if (gpg_agent_path == NULL)
-        g_warning ("No GPG agent found");
-    }
-
-  if (xfconf_channel_get_bool (channel, "/startup/ssh-agent/enabled", TRUE))
-    {
-      ssh_agent = xfconf_channel_get_string (channel, "/startup/ssh-agent/type", NULL);
-
-      if (ssh_agent == NULL
-          || g_strcmp0 (ssh_agent, "ssh-agent") == 0)
+      if (xfconf_channel_get_bool (channel, "/startup/gpg-agent/enabled", TRUE))
         {
-          ssh_agent_path = g_find_program_in_path ("ssh-agent");
-          if (ssh_agent_path == NULL)
-            g_warning ("No SSH authentication agent found");
+          gpg_agent_path = g_find_program_in_path ("gpg-agent");
+          if (gpg_agent_path == NULL)
+            g_warning ("No GPG agent found");
         }
-      else if (g_strcmp0 (ssh_agent, "gpg-agent") == 0)
+
+      if (xfconf_channel_get_bool (channel, "/startup/ssh-agent/enabled", TRUE))
         {
-          if (gpg_agent_path != NULL)
-            gpgagent_ssh_enabled = TRUE;
+          ssh_agent = xfconf_channel_get_string (channel, "/startup/ssh-agent/type", NULL);
+
+          if (ssh_agent == NULL
+              || g_strcmp0 (ssh_agent, "ssh-agent") == 0)
+            {
+              ssh_agent_path = g_find_program_in_path ("ssh-agent");
+              if (ssh_agent_path == NULL)
+                g_warning ("No SSH authentication agent found");
+            }
+          else if (g_strcmp0 (ssh_agent, "gpg-agent") == 0)
+            {
+              if (gpg_agent_path != NULL)
+                gpgagent_ssh_enabled = TRUE;
+              else
+                g_warning ("gpg-agent is configured as SSH agent, but gpg-agent is disabled or not found");
+            }
           else
-            g_warning ("gpg-agent is configured as SSH agent, but gpg-agent is disabled or not found");
-        }
-      else
-        {
-          g_message ("Unknown SSH authentication agent \"%s\" set", ssh_agent);
-        }
-      g_free (ssh_agent);
-    }
-
-  if (G_LIKELY (ssh_agent_path != NULL || gpgagent_ssh_enabled))
-    {
-      agentpid = xfsm_ssh_agent_pid (g_getenv ("SSH_AGENT_PID"));
-
-      /* check if the pid is still responding (ie not stale) */
-      if (agentpid > 0 && kill (agentpid, 0) == 0)
-        {
-          g_message ("SSH authentication agent is already running");
-
-          gpgagent_ssh_enabled = FALSE;
-          g_clear_pointer (&ssh_agent_path, g_free);
-        }
-      else
-        {
-          g_unsetenv ("SSH_AGENT_PID");
-          g_unsetenv ("SSH_AUTH_SOCK");
+            {
+              g_message ("Unknown SSH authentication agent \"%s\" set", ssh_agent);
+            }
+          g_free (ssh_agent);
         }
 
-      if (ssh_agent_path != NULL)
+      if (G_LIKELY (ssh_agent_path != NULL || gpgagent_ssh_enabled))
         {
-          cmd = g_strdup_printf ("%s -s", ssh_agent_path);
+          agentpid = xfsm_ssh_agent_pid (g_getenv ("SSH_AGENT_PID"));
+
+          /* check if the pid is still responding (ie not stale) */
+          if (agentpid > 0 && kill (agentpid, 0) == 0)
+            {
+              g_message ("SSH authentication agent is already running");
+
+              gpgagent_ssh_enabled = FALSE;
+              g_clear_pointer (&ssh_agent_path, g_free);
+            }
+          else
+            {
+              g_unsetenv ("SSH_AGENT_PID");
+              g_unsetenv ("SSH_AUTH_SOCK");
+            }
+
+          if (ssh_agent_path != NULL)
+            {
+              cmd = g_strdup_printf ("%s -s", ssh_agent_path);
+              /* keep this around for shutdown */
+              running_sshagent = xfsm_startup_init_agent (cmd, "ssh-agent", TRUE);
+              g_free (cmd);
+
+              /* update dbus environment */
+              if (LOGIND_RUNNING ())
+                {
+                  cmd = g_strdup_printf ("%s", "dbus-update-activation-environment --systemd SSH_AUTH_SOCK");
+                }
+              else
+                {
+                  cmd = g_strdup_printf ("%s", "dbus-update-activation-environment SSH_AUTH_SOCK");
+                }
+              g_spawn_command_line_sync (cmd, &cmdoutput, NULL, NULL, &error);
+
+              if (error)
+                {
+                  g_warning ("failed to call dbus-update-activation-environment. Output was %s, error was %s",
+                             cmdoutput, error->message);
+                }
+
+              g_free (cmd);
+              g_free (ssh_agent_path);
+              g_clear_pointer (&cmdoutput, g_free);
+              g_clear_error (&error);
+            }
+        }
+
+      if (G_LIKELY (gpg_agent_path != NULL))
+        {
+          xfsm_gpg_agent_shutdown (TRUE);
+
+          gboolean want_pid;
+          gchar *cmd_tmp;
+          gchar *envfile;
+
+          g_unsetenv ("GPG_AGENT_INFO");
+
+          envfile = xfce_resource_save_location (XFCE_RESOURCE_CACHE, "gpg-agent-info", FALSE);
+
+          cmd_tmp = g_strdup_printf ("%s --sh --daemon%s", gpg_agent_path,
+                                     gpgagent_ssh_enabled ? " --enable-ssh-support" : "");
+
+          cmd = cmd_tmp;
+          want_pid = FALSE;
+
           /* keep this around for shutdown */
-          running_sshagent = xfsm_startup_init_agent (cmd, "ssh-agent", TRUE);
-          g_free (cmd);
-
-          /* update dbus environment */
-          if (LOGIND_RUNNING ())
-            {
-              cmd = g_strdup_printf ("%s", "dbus-update-activation-environment --systemd SSH_AUTH_SOCK");
-            }
-          else
-            {
-              cmd = g_strdup_printf ("%s", "dbus-update-activation-environment SSH_AUTH_SOCK");
-            }
-          g_spawn_command_line_sync (cmd, &cmdoutput, NULL, NULL, &error);
-
-          if (error)
-            {
-              g_warning ("failed to call dbus-update-activation-environment. Output was %s, error was %s",
-                         cmdoutput, error->message);
-            }
+          running_gpgagent = xfsm_startup_init_agent (cmd, "gpg-agent", want_pid);
 
           g_free (cmd);
-          g_free (ssh_agent_path);
-          g_clear_pointer (&cmdoutput, g_free);
-          g_clear_error (&error);
+          g_free (envfile);
+          g_free (gpg_agent_path);
         }
     }
 
-  if (G_LIKELY (gpg_agent_path != NULL))
+#ifdef USE_SYSTEMD
+  if (LOGIND_RUNNING ()
+      && !g_spawn_command_line_sync ("systemctl --user start xfce-session.target", NULL, &cmdoutput, NULL, &error))
     {
-      xfsm_gpg_agent_shutdown (TRUE);
-      {
-        gboolean want_pid;
-        gchar *cmd_tmp;
-        gchar *envfile;
-
-        g_unsetenv ("GPG_AGENT_INFO");
-
-        envfile = xfce_resource_save_location (XFCE_RESOURCE_CACHE, "gpg-agent-info", FALSE);
-
-        cmd_tmp = g_strdup_printf ("%s --sh --daemon%s", gpg_agent_path,
-                                   gpgagent_ssh_enabled ? " --enable-ssh-support" : "");
-
-        cmd = cmd_tmp;
-        want_pid = FALSE;
-
-        /* keep this around for shutdown */
-        running_gpgagent = xfsm_startup_init_agent (cmd, "gpg-agent", want_pid);
-
-        g_free (cmd);
-        g_free (envfile);
-      }
-
-      g_free (gpg_agent_path);
+      g_warning ("failed to start systemd unit xfce-session.target: %s. Output was %s", error->message, cmdoutput);
+      g_clear_error (&error);
     }
+  g_clear_pointer (&cmdoutput, g_free);
+#endif
 }
 
 
@@ -356,6 +366,19 @@ xfsm_startup_init (XfconfChannel *channel)
 void
 xfsm_startup_shutdown (void)
 {
+#ifdef USE_SYSTEMD
+  GError *error = NULL;
+  gchar *cmdoutput = NULL;
+
+  if (LOGIND_RUNNING ()
+      && !g_spawn_command_line_sync ("systemctl --user stop xfce-session.target", NULL, &cmdoutput, NULL, &error))
+    {
+      g_warning ("failed to stop systemd unit xfce-session.target: %s. Output was %s", error->message, cmdoutput);
+      g_clear_error (&error);
+    }
+  g_clear_pointer (&cmdoutput, g_free);
+#endif
+
   if (running_sshagent > 0)
     {
       if (kill (running_sshagent, SIGTERM) == 0)

@@ -41,6 +41,20 @@ option(
 )
 
 option(
+  'systemd',
+  type: 'boolean',
+  value: true,
+  description: 'Whether to install systemd-related files',
+)
+
+option(
+  'systemd-user-unit-dir',
+  type: 'string',
+  value: '',
+  description: 'System location for user unit files (default: autodetected)',
+)
+
+option(
   'helper-path-prefix',
   type: 'string',
   value: '',
