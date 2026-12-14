@@ -134,6 +134,23 @@ if polkit.found()
   feature_cflags += '-DHAVE_POLKIT=1'
 endif
 
+if get_option('systemd')
+  feature_cflags += '-DUSE_SYSTEMD=1'
+
+  systemd_user_unit_dir = get_option('systemd-user-unit-dir')
+
+  if systemd_user_unit_dir == ''
+    systemd = dependency('systemd', required: false)
+    if systemd.found()
+      systemd_user_unit_dir = systemd.get_variable(pkgconfig: 'systemd_user_unit_dir')
+    endif
+  endif
+
+  if systemd_user_unit_dir == ''
+    systemd_user_unit_dir = '/lib/systemd/user'
+  endif
+endif
+
 gir = dependency('gobject-introspection-1.0', version: dependency_versions['gir'], required: get_option('introspection'))
 
 vapigen = find_program('vapigen', required: get_option('vala'))
@@ -336,3 +353,6 @@ subdir('xfce4-session-logout')
 subdir('xfsm-shutdown-helper')
 subdir('libxfce4session-client')
 subdir('docs'/ 'reference')
+if get_option('systemd')
+  subdir('systemd')
+endif
