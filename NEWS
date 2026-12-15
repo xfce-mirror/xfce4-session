@@ -1,3 +1,45 @@
+4.21.3 (2026-12-15)
+======
+- Complete check for ICEAuthority file
+- I18n: Update po/LINGUAS list
+- ice-layer: Escape command before passing it to system()
+- wayland: Drop support for compositors other than xfwl4
+- Don't allow DBus UnregisterClient on an XSMP client
+- Close XSMP client on disconnect in all manager states
+- Silence deprecation warnings
+- Fix gvfsd not inhering SSH_AUTH_SOCK
+- Skip inhibitors when calling systemd methods
+- cleanup: Define xfsm_shutdown_try_*() as static
+- Allow XSMP client to connect if previous ID was unknown
+- Redesign disconnect vs. discard in XfceSessionClient
+- build: Lower wayland requirement to 1.22
+- gobject-linter: Fix use_g_source_once
+- gobject-linter: Fix use_clear_functions
+- gobject-linter: Fix use_g_set_str
+- build: Bump requirements for Xfce 4.22
+- Fix memory leaks
+- Redesign Wayland session management support
+- Add org.xfce.Session.Manager.GetEnvironment()
+- Handle relative paths in restart/clone commands
+- Fix build failures with HAVE_GDK_WINDOW_XDG_TOPLEVEL_REALIZE
+- Fix cases where XfceSesionClient auto-reconnect wouldn't actually work
+- Don't allow duplicate client IDs from dbus clients
+- dbus: don't prepend app ID to client ID when both are present
+- If xdg-session-managmeent-v1 not present, try dbus-only
+- logout-dialog: Allow the user to configure the default logout method
+- Translation Updates:
+  Albanian, Arabic, Armenian (Armenia), Asturian, Azerbaijani, Basque,
+  Belarusian, Bengali, Bulgarian, Catalan, Chinese (China), Chinese
+  (Hong Kong), Chinese (Taiwan), Croatian, Czech, Danish, Dutch,
+  Eastern Armenian, English (Australia), English (Canada), English
+  (United Kingdom), Estonian, Finnish, French, Galician, Georgian,
+  German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian,
+  Interlingue, Italian, Japanese, Kazakh, Korean, Lao, Latin, Latvian,
+  Lithuanian, Malay, Norwegian Bokmål, Norwegian Nynorsk, Occitan (post
+  1500), Persian (Iran), Polish, Portuguese, Portuguese (Brazil),
+  Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish,
+  Tatar, Thai, Turkish, Ukrainian, Uyghur, Venetian, Vietnamese
+
 4.21.2 (2026-10-08)
 ======
 - Add new libxfce4session-client library
